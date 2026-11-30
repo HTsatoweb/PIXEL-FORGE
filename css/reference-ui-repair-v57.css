@@ -1,0 +1,71 @@
+/* v57 reference image direct manipulation and portrait-phone layout repair. */
+.pf56-reference-view{isolation:isolate;touch-action:pan-y}
+.pf56-reference-view img{
+  position:absolute;left:calc(50% + var(--pf57-ref-x,0px));top:calc(50% + var(--pf57-ref-y,0px));
+  translate:-50% -50%;
+  pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-drag:none;
+  -webkit-user-select:none;user-select:none;will-change:translate;
+}
+.pf56-reference-view img[hidden]{display:none!important}
+.pf56-reference-view img.pf57-is-dragging{cursor:grabbing;z-index:2}
+.pf57-center-reference{flex:1 1 100%;min-height:34px;padding:7px 8px;border:1px solid var(--pf56-border);border-radius:8px;background:var(--pf56-ui2);color:var(--pf56-text);font-size:10px;font-weight:700}
+.pf56-reference-note{line-height:1.65}
+
+@media(max-width:760px) and (orientation:portrait){
+  .pf57-desktop-only{display:none!important}
+  .center{min-height:0;overflow:hidden}
+  .pf56-stage-row{
+    display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch;
+    min-width:0;min-height:0;width:100%;overflow-x:hidden;overflow-y:auto;
+    overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;
+    scrollbar-width:thin;scrollbar-color:var(--pf56-border) transparent;
+  }
+  .pf56-stage-row>.stage{
+    display:block;flex:0 0 clamp(280px,58dvh,620px);width:100%;height:clamp(280px,58dvh,620px);
+    min-width:0;min-height:280px;max-height:none;contain:layout paint;
+  }
+  .pf56-reference-dock{
+    position:relative;inset:auto;z-index:1;display:flex;flex:0 0 auto;
+    width:100%;max-width:none;min-width:0;min-height:0;height:auto;
+    border:0;border-top:1px solid var(--pf56-border);border-radius:0;
+    box-shadow:none;overflow:visible;margin:0;
+  }
+  .pf56-reference-dock.is-closed{display:none!important}
+  .pf56-reference-head{position:sticky;top:0}
+  .pf56-reference-view{
+    flex:0 0 min(42dvh,380px);height:min(42dvh,380px);min-height:220px;max-height:none;
+    margin:0 10px;touch-action:pan-y;
+  }
+  .pf56-reference-settings{padding:14px max(13px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));}
+  .pf56-reference-actions{padding:10px 12px}
+  .pf56-reference-actions button,.pf56-reference-empty button{min-height:42px;font-size:12px}
+  .pf56-setting-pair>label{font-size:12px}
+  .pf56-setting-pair input{min-height:30px;touch-action:pan-y}
+  .pf56-reference-checks{gap:12px}
+  .pf56-reference-checks label{min-height:36px;font-size:12px}
+  .pf56-reference-checks input{width:18px;height:18px}
+  .pf57-center-reference{min-height:42px;font-size:12px}
+  .pf56-toolbar-group{flex:0 0 auto}
+}
+@media(max-width:380px) and (orientation:portrait){
+  .pf56-stage-row>.stage{flex-basis:54dvh;height:54dvh;min-height:260px}
+  .pf56-reference-view{flex-basis:38dvh;height:38dvh;min-height:200px}
+  .pf56-reference-head{padding:10px}
+  .pf56-reference-settings{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.pf56-reference-view img{will-change:auto}}
+
+.pf57-stage-reference-jump,.pf57-reference-jump-up{
+  border:1px solid var(--pf56-border);border-radius:9px;background:var(--pf56-ui2);
+  color:var(--pf56-text);font-weight:800;box-shadow:0 5px 18px var(--pf56-shadow);
+}
+.pf57-stage-reference-jump{display:none;position:absolute;right:4px;top:50%;bottom:auto;z-index:24;width:34px;min-width:34px;height:132px;min-height:132px;padding:8px 5px;font-size:11px;writing-mode:vertical-rl;letter-spacing:.08em;touch-action:pan-y;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transform:translateY(-50%);cursor:ns-resize}
+.pf57-reference-jump-up{width:auto!important;min-width:76px;min-height:32px;height:36px;padding:5px 8px;font-size:10px;white-space:nowrap}
+@media(max-width:760px) and (orientation:portrait){
+  .pf57-stage-reference-jump{display:inline-flex;align-items:center;justify-content:center}
+  .pf56-reference-head-actions{display:flex;align-items:center;gap:6px}
+}
+@media(max-width:380px) and (orientation:portrait){
+  .pf57-stage-reference-jump{min-height:40px;padding:7px 10px;font-size:11px}
+  .pf57-reference-jump-up{min-height:38px;font-size:11px}
+}
