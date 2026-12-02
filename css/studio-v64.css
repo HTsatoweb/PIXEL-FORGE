@@ -1,0 +1,195 @@
+/* PIXEL FORGE STUDIO v64 — one theme token contract for every screen and ten UI layout modes. */
+:root{
+  --pf64-leftbar-width:48px;--pf64-rightbar-width:258px;--pf64-panel-gap:7px;
+  --pf64-control-height:32px;--pf64-mode-font-scale:1;
+  --pf64-surface:var(--pf62-panel,#171f2a);--pf64-surface-2:var(--pf62-panel2,#202c3a);
+  --pf64-border:var(--pf62-line,#354456);--pf64-fg:var(--pf62-text,#e8edf5);--pf64-dim:var(--pf62-muted,#9aa9bb);
+}
+html[data-pf-theme]{color-scheme:dark}
+html[data-pf-theme="light"],html[data-pf-theme="paper"]{color-scheme:light}
+html[data-pf-theme] body{
+  color:var(--pf62-text,#e8edf5)!important;background:var(--pf62-bg,#10151d)!important;
+  --bg:var(--pf62-bg);--panel:var(--pf62-panel);--panel2:var(--pf62-panel2);--line:var(--pf62-line);
+  --text:var(--pf62-text);--muted:var(--pf62-muted);--accent:var(--pf62-accent);--accent2:var(--pf62-accent);
+  --pf64-surface:var(--pf62-panel);--pf64-surface-2:var(--pf62-panel2);--pf64-border:var(--pf62-line);--pf64-fg:var(--pf62-text);--pf64-dim:var(--pf62-muted);
+}
+/* Main chrome and every editor surface use the same theme tokens. */
+html[data-pf-theme] body :is(#app,#homeScreen,.pf-home-screen,.pf-home-main,.pf-home-library,.pf-home-header,.pf-home-footer,.workspace,.center,.topbar,.leftbar,.rightbar,.contextbar,.bottombar,.panel,.mobile-dock,.mobile-panel-head,.timeline,.timelineframes,.menuPopup,.menu-popup,.context-menu,.dropdown-menu,.floating-panel,.window-panel){
+  color:var(--pf64-fg)!important;border-color:var(--pf64-border)!important;
+}
+html[data-pf-theme] body :is(#app,#homeScreen,.pf-home-screen,.workspace,.center){background-color:var(--pf62-bg)!important}
+html[data-pf-theme] body :is(.topbar,.leftbar,.rightbar,.contextbar,.bottombar,.panel,.mobile-dock,.mobile-panel-head,.timeline,.timelineframes,.menuPopup,.menu-popup,.context-menu,.dropdown-menu,.floating-panel,.window-panel){
+  background-color:var(--pf64-surface)!important;background-image:none!important;border-color:var(--pf64-border)!important;
+}
+html[data-pf-theme] body .stage{background-color:var(--pf62-stage,#101923)!important;border-color:var(--pf64-border)!important}
+html[data-pf-theme] body :is(.panelhead,.panelhead span,.fieldrow,.muted,.panelnote,.docname,.bottombar,.status-pill,.pf-home-screen small,.pf-home-screen p,.pf-home-screen .muted){color:var(--pf64-dim)!important}
+html[data-pf-theme] body :is(.panelhead,.panel,.rightbar,.leftbar,.topbar,.contextbar,.bottombar,.layer,.timeline,.menuPopup,.menu-popup,.context-menu){border-color:var(--pf64-border)!important}
+html[data-pf-theme] body :is(.layer,.layer.active,.pf-home-card,.pf-home-project-card,.pf-home-quick-card,.pf-home-search,.pf-home-filter,.pf-home-toolbar,.pf-home-btn,.pf-home-action,.pf-command-item,.pf-command-search,.pf63-hub-dialog,.pf62-catalog-dialog,.pf62-card,.pf62-catalog-controls,.pf62-catalog-tabs,.pf62-catalog-footer,.pf-ui-dialog,.pf-ui-pref,.pf-ui-advanced,.pf-ui-context-tabs,.pf-ui-item-row,.pf63-feature-open){
+  background-color:var(--pf64-surface-2)!important;background-image:none!important;color:var(--pf64-fg)!important;border-color:var(--pf64-border)!important;
+}
+html[data-pf-theme] body :is(.layer.active,.tool.active,.pf-home-primary,.pf-home-screen .primary,.topbtn.primary){
+  background-color:color-mix(in srgb,var(--pf62-accent) 24%,var(--pf62-panel2))!important;color:var(--pf64-fg)!important;border-color:var(--pf62-accent)!important;
+}
+html[data-pf-theme] body :is(button:not(.pf62-palette-chip):not(.pf63-theme-swatch):not(.pf-color-chip):not(.swatch):not(.currentcolor),.topbtn,.smallbtn,.textbtn,.pf-home-btn,.pf-home-action,.pf-command-dialog button,.pf-settings-modal button,.pf62-card,.pf62-catalog-footer button,.pf63-hub-dialog button,.pf-ui-dialog button,.menuPopup button,.menu-popup button,.context-menu button,.dropdown-menu button){
+  color:var(--pf64-fg)!important;border-color:var(--pf64-border)!important;
+}
+html[data-pf-theme] body :is(button:not(.pf62-palette-chip):not(.pf63-theme-swatch):not(.pf-color-chip):not(.swatch):not(.currentcolor),.topbtn,.smallbtn,.textbtn,.pf-home-btn,.pf-home-action,.pf-command-dialog button,.pf-settings-modal button,.menuPopup button,.menu-popup button,.context-menu button,.dropdown-menu button){background-color:var(--pf64-surface-2)!important}
+html[data-pf-theme] body :is(button:not(.pf62-palette-chip):not(.pf63-theme-swatch):not(.pf-color-chip):not(.swatch):not(.currentcolor):hover,.topbtn:hover,.smallbtn:hover,.textbtn:hover,.menuPopup button:hover,.menu-popup button:hover,.context-menu button:hover,.dropdown-menu button:hover){background-color:color-mix(in srgb,var(--pf62-accent) 17%,var(--pf62-panel2))!important}
+html[data-pf-theme] body :is(.topbtn.primary,.pf-home-primary,.pf-home-start,.pf63-feature-open button,.pf62-catalog-open button){background-color:var(--pf62-accent)!important;color:var(--pf62-on-accent,#101824)!important;border-color:var(--pf62-accent)!important}
+html[data-pf-theme] body :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.hex,.fieldselect,.pf-ui-pref select,.pf-command-search input,.pf63-hub-search input){background-color:var(--pf64-surface-2)!important;color:var(--pf64-fg)!important;border-color:var(--pf64-border)!important}
+html[data-pf-theme] body :is(input,select,textarea)::placeholder{color:var(--pf64-dim)!important;opacity:.88}
+html[data-pf-theme] body :is(input[type=range],input[type=checkbox],input[type=radio]){accent-color:var(--pf62-accent)!important}
+html[data-pf-theme] body :is(.pf-settings-modal,.pf-command-dialog,.modal,.pf-install-modal,.pf-diagnostics-modal,.pf63-hub-dialog,.pf62-catalog-dialog,.pf-ui-dialog,.pf64-mode-dialog,.pf-mode-workbench,.pf-onboarding-dialog){background:var(--pf64-surface)!important;color:var(--pf64-fg)!important;border-color:var(--pf64-border)!important}
+html[data-pf-theme] body :is(.pf-settings-modal header,.pf-settings-modal footer,.pf-command-head,.pf-command-foot,.pf63-hub-head,.pf63-hub-foot,.pf62-catalog-head,.pf62-catalog-footer,.pf64-mode-dialog-head,.pf64-mode-dialog footer){border-color:var(--pf64-border)!important}
+html[data-pf-theme] body :is(.pf-settings-backdrop,.pf-command-backdrop,.modalback,.pf64-mode-overlay){background:color-mix(in srgb,var(--pf62-bg) 78%,transparent)!important}
+html[data-pf-theme] body :is(.toast,.update-notice,.pf-ui-other-note,.pf-ui-capacity){background:var(--pf64-surface-2)!important;color:var(--pf64-fg)!important;border-color:var(--pf62-accent)!important}
+html[data-pf-theme] body :is(.pf-home-screen a,.pf-home-screen .link,.pf-settings-modal a,.pf-command-dialog a){color:var(--pf62-accent)!important}
+html[data-pf-theme] body .pf-startup-track{background:var(--pf64-surface-2)!important}
+html[data-pf-theme] body .pf-startup-fill{background:var(--pf62-accent)!important}
+html[data-pf-theme] body :focus-visible{outline-color:var(--pf62-accent)!important}
+
+/* Stable desktop geometry: panels retain a useful width; the editor owns the remaining space. */
+@media(min-width:1024px){
+  #app{font-size:calc(13px * var(--pf-ui-scale,.9) * var(--pf64-mode-font-scale,1))}
+  .workspace{display:flex;min-width:0;overflow:hidden}
+  .leftbar{flex:0 0 var(--pf64-leftbar-width);width:var(--pf64-leftbar-width);min-width:var(--pf64-leftbar-width);padding:6px 3px;gap:3px;overflow-y:auto;overflow-x:hidden}
+  .leftbar .tool{width:calc(var(--pf64-leftbar-width) - 8px);height:36px;min-width:0;min-height:36px}
+  .center{flex:1 1 0%;width:0;min-width:clamp(260px,30vw,430px);max-width:none}
+  #rightbar.rightbar{flex:0 0 var(--pf64-rightbar-width);width:var(--pf64-rightbar-width);min-width:0;max-width:var(--pf64-rightbar-width);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+  #rightbar .panel{padding:calc(8px * var(--pf64-mode-font-scale,1)) 9px;margin:0}
+  #rightbar .panelhead{min-height:28px;margin-bottom:5px;font-size:10px}
+  #rightbar .field{margin:5px 0}
+  #rightbar .fieldrow,#rightbar .field label{font-size:10px}
+  #rightbar .field input:not([type=range]),#rightbar .field select,#rightbar .field textarea,#rightbar .fieldselect{min-height:var(--pf64-control-height);font-size:11px;padding:4px 6px}
+  #rightbar button:not(.tool){min-height:var(--pf64-control-height);font-size:10px}
+  .topbar{height:42px;min-height:42px;gap:4px;padding-inline:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  .topbar>*{flex-shrink:0}
+  .topbar .brand{max-width:155px;font-size:12px}
+  .topbar .menu{margin-left:4px;gap:1px}
+  .topbar .menu button{padding:5px 5px;font-size:10px}
+  .topbar .docname{max-width:clamp(64px,8vw,120px);overflow:hidden;text-overflow:ellipsis}
+  .topbar .topbtn{min-height:31px;padding:4px 7px;font-size:10px}
+  .contextbar{height:37px;min-height:37px;gap:7px;padding-inline:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  .bottombar{height:24px;min-height:24px;font-size:9px}
+}
+@media(min-width:1440px){:root{--pf64-rightbar-width:270px;--pf64-leftbar-width:50px}.center{min-width:380px}}
+@media(min-width:1024px) and (max-width:1279px){:root{--pf64-rightbar-width:224px;--pf64-leftbar-width:43px}.center{min-width:300px}.topbar .brand{max-width:125px}.topbar .menu button{padding-inline:4px;font-size:9px}.topbar .docname{display:none}}
+@media(min-width:761px) and (max-width:1023px){
+  #app{font-size:calc(12px * var(--pf-ui-scale,.9) * var(--pf64-mode-font-scale,1))}
+  .leftbar{flex:0 0 var(--pf64-leftbar-width);width:var(--pf64-leftbar-width);min-width:var(--pf64-leftbar-width)}
+  .center{min-width:240px}
+  #rightbar.rightbar{flex:0 0 var(--pf64-rightbar-width);width:var(--pf64-rightbar-width);min-width:0;max-width:var(--pf64-rightbar-width)}
+  .topbar{height:40px;min-height:40px;gap:3px;padding-inline:4px;overflow-x:auto}
+  .topbar>*{flex-shrink:0}.topbar .brand{max-width:110px;font-size:10px}.topbar .brand small,.topbar .docname{display:none}
+  .topbar .menu{margin:0}.topbar .menu button{padding:4px 4px;font-size:9px}.topbar .topbtn{min-height:30px;padding:3px 5px;font-size:9px}
+  .contextbar{height:35px;min-height:35px}
+}
+
+/* The ten modes only change presentation. No tool, panel, or capability is removed. */
+body[data-pf64-ui-mode="compact"] #rightbar .panel{padding:6px 7px}
+body[data-pf64-ui-mode="compact"] #rightbar .panelhead{min-height:24px}
+body[data-pf64-ui-mode="minimal"] .topbar{box-shadow:none}
+body[data-pf64-ui-mode="minimal"] #rightbar .panel{border-radius:0;background-image:none}
+body[data-pf64-ui-mode="canvas"] .stage{background-size:22px 22px}
+body[data-pf64-ui-mode="canvas"] .contextbar{gap:5px}
+body[data-pf64-ui-mode="illustration"] #rightbar .panel[data-pf64-focus-panel="brush"],body[data-pf64-ui-mode="illustration"] #rightbar .panel[data-pf64-focus-panel="color"],body[data-pf64-ui-mode="illustration"] #rightbar .panel[data-pf64-focus-panel="layer"]{box-shadow:inset 2px 0 var(--pf62-accent)}
+body[data-pf64-ui-mode="painting"] #rightbar .panel[data-pf64-focus-panel="material"],body[data-pf64-ui-mode="painting"] #rightbar .panel[data-pf64-focus-panel="paper"],body[data-pf64-ui-mode="painting"] #rightbar .panel[data-pf64-focus-panel="brush"]{box-shadow:inset 2px 0 var(--pf62-accent)}
+body[data-pf64-ui-mode="photo"] #rightbar .panel[data-pf64-focus-panel="reference"],body[data-pf64-ui-mode="photo"] #rightbar .panel[data-pf64-focus-panel="transform"],body[data-pf64-ui-mode="photo"] #rightbar .panel[data-pf64-focus-panel="layer"]{box-shadow:inset 2px 0 var(--pf62-accent)}
+body[data-pf64-ui-mode="animation"] #rightbar .panel[data-pf64-focus-panel="animation"],body[data-pf64-ui-mode="animation"] #rightbar .panel[data-pf64-focus-panel="layer"]{box-shadow:inset 2px 0 var(--pf62-accent)}
+body[data-pf64-ui-mode="typography"] #rightbar .panel[data-pf64-focus-panel="type"],body[data-pf64-ui-mode="typography"] #rightbar .panel[data-pf64-focus-panel="transform"]{box-shadow:inset 2px 0 var(--pf62-accent)}
+body[data-pf64-ui-mode="touch"] #rightbar button,body[data-pf64-ui-mode="touch"] #rightbar input:not([type=range]),body[data-pf64-ui-mode="touch"] #rightbar select{min-height:44px}
+body[data-pf64-ui-mode="touch"] .leftbar .tool{min-height:44px;height:44px}
+
+/* UI mode picker and quick access. */
+.pf64-mode-setting-row{align-items:center}
+.pf64-mode-setting-actions{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 310px}
+.pf64-mode-setting-actions select{flex:1;min-width:0;min-height:36px;padding:6px 8px;border:1px solid var(--pf64-border);border-radius:8px;background:var(--pf64-surface-2);color:var(--pf64-fg)}
+.pf64-mode-setting-actions button{flex:0 0 auto;min-height:36px;padding:6px 9px;border:1px solid var(--pf64-border);border-radius:8px;background:var(--pf64-surface-2);color:var(--pf64-fg);font-size:10px}
+.pf64-mode-open-button{display:inline-flex;align-items:center;gap:4px;padding-inline:7px!important}
+.pf64-mode-overlay{position:fixed;inset:0;z-index:21000;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--pf62-bg,#10151d) 80%,transparent);backdrop-filter:blur(10px)}
+.pf64-mode-overlay[hidden]{display:none!important}
+.pf64-mode-dialog{display:flex;flex-direction:column;width:min(820px,96vw);max-height:min(760px,92dvh);overflow:hidden;border:1px solid var(--pf64-border);border-radius:17px;background:var(--pf64-surface);color:var(--pf64-fg);box-shadow:0 26px 90px #0009}
+.pf64-mode-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:15px 17px;border-bottom:1px solid var(--pf64-border)}
+.pf64-mode-dialog-head small{color:var(--pf64-dim);font-size:9px;letter-spacing:.13em}.pf64-mode-dialog-head h2{margin:4px 0;font-size:18px}.pf64-mode-dialog-head p{margin:0;color:var(--pf64-dim);font-size:11px;line-height:1.5}
+.pf64-mode-dialog-head>button{flex:0 0 36px;width:36px;height:36px;border:1px solid var(--pf64-border);border-radius:8px;background:var(--pf64-surface-2);color:var(--pf64-fg);font-size:22px}
+.pf64-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:13px;overflow:auto;overscroll-behavior:contain}
+.pf64-mode-card{display:flex;align-items:center;gap:11px;min-width:0;min-height:72px;padding:10px;border:1px solid var(--pf64-border);border-radius:11px;background:var(--pf64-surface-2);color:var(--pf64-fg);text-align:left;cursor:pointer}
+.pf64-mode-card:hover,.pf64-mode-card:focus-visible,.pf64-mode-card[aria-pressed="true"]{border-color:var(--pf62-accent);background:color-mix(in srgb,var(--pf62-accent) 12%,var(--pf64-surface-2));outline:none}
+.pf64-mode-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--pf62-accent) 18%,var(--pf64-surface));color:var(--pf62-accent);font-size:18px;font-weight:800}
+.pf64-mode-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.pf64-mode-copy b{font-size:12px}.pf64-mode-copy small{color:var(--pf64-dim);font-size:10px;line-height:1.4}
+.pf64-mode-dialog footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--pf64-border);color:var(--pf64-dim);font-size:10px}
+.pf64-mode-dialog footer button{min-height:34px;padding:5px 10px;border:1px solid var(--pf64-border);border-radius:8px;background:var(--pf64-surface-2);color:var(--pf64-fg)}
+@media(max-width:760px){
+  #app{font-size:calc(13px * var(--pf-ui-scale,.9) * var(--pf64-mode-font-scale,1))}
+  .workspace{min-width:0;overflow:hidden}
+  .leftbar{flex:0 0 var(--pf64-leftbar-width);width:var(--pf64-leftbar-width);min-width:var(--pf64-leftbar-width);padding:5px 2px;gap:3px}
+  .leftbar .tool{width:calc(var(--pf64-leftbar-width) - 4px);height:38px;min-width:0;min-height:38px;font-size:15px}
+  .center{width:0;min-width:0;flex:1 1 0%}
+  .topbar{height:40px;min-height:40px;gap:3px;padding-inline:4px;overflow-x:auto;overflow-y:hidden}
+  .topbar>*{flex-shrink:0}.topbar .brand{max-width:76px;font-size:9px;letter-spacing:.2px}.topbar .brand small{display:none}.topbar .topbtn{min-width:32px;min-height:36px;padding:3px 5px}.topbar .toplabel{display:none}
+  .contextbar{height:37px;min-height:37px;padding-inline:5px;gap:5px;overflow-x:auto}
+  #rightbar.rightbar{flex:0 0 auto;position:absolute;z-index:40;top:40px;right:0;bottom:24px;width:min(86vw,350px);max-width:min(86vw,350px);min-width:0;overflow:auto;box-shadow:-12px 0 34px #0007}
+  #rightbar.rightbar.collapsed{display:none}
+  #rightbar .panel{padding:8px 9px}.rightbar .panelhead{min-height:30px;font-size:10px}
+  #rightbar .field{margin:5px 0}#rightbar .fieldrow{font-size:10px}
+  #rightbar .field input:not([type=range]),#rightbar .field select,#rightbar .fieldselect{min-height:36px;font-size:13px}
+  #rightbar button:not(.tool){min-height:38px}
+  .bottombar{min-height:24px;height:24px;font-size:9px;padding-inline:4px;gap:5px}
+  .pf64-mode-open-button{display:none!important}
+  .pf64-mode-setting-row{align-items:flex-start;flex-direction:column;gap:8px}
+  .pf64-mode-setting-actions{flex:1 1 auto;width:100%}.pf64-mode-setting-actions select,.pf64-mode-setting-actions button{min-height:40px}
+  .pf64-mode-overlay{padding:0;align-items:end}.pf64-mode-dialog{width:100%;max-height:90dvh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .pf64-mode-dialog-head{padding:11px 13px}.pf64-mode-grid{grid-template-columns:1fr;gap:6px;padding:9px 11px}.pf64-mode-card{min-height:58px;padding:8px}.pf64-mode-icon{flex-basis:34px;width:34px;height:34px}.pf64-mode-dialog footer{padding:8px 11px}
+}
+@media(max-width:390px){.pf64-mode-grid{grid-template-columns:1fr}.topbar .brand{max-width:66px}.contextbar input[type=range]{width:58px}}
+@media(prefers-reduced-motion:reduce){.pf64-mode-card,.pf64-mode-dialog{transition:none!important;animation:none!important}}
+
+
+/* v64 global interface coverage: modal contents, dynamic popovers, forms and home/library screens.
+   Artwork canvases and color chips are intentionally excluded from generic surface painting. */
+html[data-pf-theme] body :is(#app,#homeScreen,.pf-home-screen,.pf-home-main,.pf-home-library,.pf-home-header,.pf-home-footer,.pf-settings-modal,.pf-command-dialog,.pf62-catalog-dialog,.pf63-hub-dialog,.pf64-mode-dialog,.pf-diagnostics-modal,.pf-install-modal,.pf-onboarding-dialog,.pf-mode-workbench,.pf-window,.window-panel,.floating-panel,.popover,.dropdown-menu,.menuPopup,.menu-popup,.context-menu,.contextMenu){
+  color:var(--pf62-text)!important;border-color:var(--pf62-line)!important;
+}
+html[data-pf-theme] body :is(.pf-settings-modal,.pf-command-dialog,.pf62-catalog-dialog,.pf63-hub-dialog,.pf64-mode-dialog,.pf-diagnostics-modal,.pf-install-modal,.pf-onboarding-dialog,.pf-mode-workbench,.pf-window,.window-panel,.floating-panel,.popover,.dropdown-menu,.menuPopup,.menu-popup,.context-menu,.contextMenu){
+  background-color:var(--pf62-panel)!important;background-image:none!important;color:var(--pf62-text)!important;border-color:var(--pf62-line)!important;
+}
+html[data-pf-theme] body :is(.pf-settings-backdrop,.pf-command-backdrop,.pf63-hub-backdrop,.pf62-catalog-backdrop,.pf64-mode-overlay,.modalback){
+  background:color-mix(in srgb,var(--pf62-bg) 84%,transparent)!important;
+}
+html[data-pf-theme] body :is(.pf-settings-modal header,.pf-settings-modal footer,.pf-command-head,.pf-command-foot,.pf63-hub-head,.pf63-hub-foot,.pf62-catalog-head,.pf62-catalog-footer,.pf64-mode-dialog-head,.pf64-mode-dialog footer,.pf-home-header,.pf-home-footer){
+  border-color:var(--pf62-line)!important;color:var(--pf62-muted)!important;
+}
+html[data-pf-theme] body :is(.pf-settings-modal p,.pf-settings-modal small,.pf-command-dialog p,.pf-command-dialog small,.pf63-hub-dialog small,.pf62-catalog-dialog small,.pf64-mode-dialog p,.pf64-mode-dialog small,.pf-home-screen p,.pf-home-screen small,.pf-home-screen .muted,.panelnote,.fieldrow,.muted){color:var(--pf62-muted)!important}
+html[data-pf-theme] body :is(.pf-home-card,.pf-home-project-card,.pf-home-quick-card,.pf-home-search,.pf-home-filter,.pf-home-toolbar,.pf62-card,.pf-command-item,.pf-command-search,.pf63-hub-result,.pf63-hub-search,.pf64-mode-card,.pf64-mode-setting-actions select){
+  background-color:var(--pf62-panel2)!important;color:var(--pf62-text)!important;border-color:var(--pf62-line)!important;
+}
+html[data-pf-theme] body :is(.pf-home-primary,.pf-home-start,.pf-home-screen .primary,.topbtn.primary,.pf62-catalog-open button,.pf63-feature-open button){
+  background-color:var(--pf62-accent)!important;color:var(--pf62-on-accent)!important;border-color:var(--pf62-accent)!important;
+}
+html[data-pf-theme] body :is(button:not(.pf62-palette-chip):not(.pf63-theme-swatch):not(.pf-color-chip):not(.swatch):not(.currentcolor),input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){
+  border-color:var(--pf62-line)!important;
+}
+html[data-pf-theme] body :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){
+  background-color:var(--pf62-panel2)!important;color:var(--pf62-text)!important;
+}
+html[data-pf-theme] body :is(input,textarea)::placeholder{color:var(--pf62-muted)!important;opacity:.9}
+html[data-pf-theme] body :is(button:not(.pf62-palette-chip):not(.pf63-theme-swatch):not(.pf-color-chip):not(.swatch):not(.currentcolor),.pf-home-action,.pf-home-btn,.pf63-hub-result,.pf64-mode-card):hover{border-color:var(--pf62-accent)!important}
+html[data-pf-theme] body :is(.pf62-palette-chip,.pf63-theme-swatch,.pf-color-chip,.swatch,.currentcolor){background-image:none!important}
+html[data-pf-theme] body .pf63-theme-swatch{background:var(--pf63-swatch)!important}
+html[data-pf-theme] body .toast,html[data-pf-theme] body .update-notice,html[data-pf-theme] body #pfStartupProgress{background:var(--pf62-panel)!important;color:var(--pf62-text)!important;border-color:var(--pf62-line)!important}
+html[data-pf-theme] body .pf-startup-fill{background:var(--pf62-accent)!important}
+html[data-pf-theme] body .pf-startup-percent,html[data-pf-theme] body .pf-startup-detail{color:var(--pf62-muted)!important}
+html[data-pf-theme] body :focus-visible{outline-color:var(--pf62-accent)!important}
+
+/* Slightly tighter default controls without shrinking the mobile hit area. */
+@media(min-width:761px){
+  #rightbar .panel{padding:7px 8px}
+  #rightbar .field{margin:4px 0}
+  #rightbar .fieldrow,#rightbar .field label{font-size:10px}
+  #rightbar button:not(.tool),#rightbar .field input:not([type=range]),#rightbar .field select{min-height:30px}
+}
+@media(max-width:760px){
+  .pf64-mode-open-button{display:inline-flex!important;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:3px 6px!important}
+  .pf64-mode-open-button .toplabel{display:none!important}
+  .pf64-mode-dialog{font-size:13px}
+}
