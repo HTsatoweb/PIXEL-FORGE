@@ -1,0 +1,176 @@
+/* v59: close the reference panel's layout and hit-test footprint, then organize the editor rails. */
+#pf56ReferenceDock[hidden],
+.pf56-reference-dock[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  flex: 0 0 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+.pf56-reference-dock.is-closed {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.pf56-stage-row.pf59-reference-closed { min-width: 0; min-height: 0; }
+.pf56-stage-row.pf59-reference-closed > .stage { min-width: 0; min-height: 0; }
+
+/* Desktop: a compact category rail and independently foldable, readable panels. */
+@media (min-width: 761px) {
+  #rightbar.pf59-organized {
+    gap: 9px !important;
+    padding: 8px !important;
+    scroll-padding-top: 56px;
+  }
+  #rightbar .pf59-panel-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: -2px -2px 2px;
+    padding: 8px;
+    border: 1px solid var(--pf56-border, #3b4e66);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--pf56-ui, #182231) 94%, transparent);
+    box-shadow: 0 7px 18px #0002;
+    backdrop-filter: blur(12px);
+  }
+  #rightbar .pf59-panel-nav-title {
+    flex: 0 0 100%;
+    color: var(--pf56-muted, #99abc1);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+  #rightbar .pf59-panel-nav button {
+    flex: 0 0 auto;
+    min-height: 29px;
+    padding: 5px 9px;
+    border: 1px solid var(--pf56-border, #3b4e66);
+    border-radius: 8px;
+    background: var(--pf56-ui2, #202d3f);
+    color: var(--pf56-text, #e7effa);
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, transform .16s ease;
+  }
+  #rightbar .pf59-panel-nav button:hover,
+  #rightbar .pf59-panel-nav button[aria-current="true"] {
+    border-color: var(--pf56-accent, #8bc4ff);
+    background: color-mix(in srgb, var(--pf56-accent, #8bc4ff) 16%, var(--pf56-ui2, #202d3f));
+  }
+  #rightbar > .panel {
+    min-width: 0;
+    margin: 0 !important;
+    border: 1px solid color-mix(in srgb, var(--pf56-border, #3b4e66) 75%, transparent) !important;
+    border-radius: 12px !important;
+    overflow: clip;
+    box-shadow: 0 5px 17px #0002;
+    scroll-margin-top: 62px;
+  }
+  #rightbar > .panel > .panelhead {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 40px;
+    margin: -1px -1px 9px;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--pf56-border, #3b4e66);
+    border-radius: 10px 10px 0 0;
+    background: linear-gradient(110deg, color-mix(in srgb, var(--pf56-accent, #8bc4ff) 13%, var(--pf56-ui, #182231)), var(--pf56-ui, #182231) 62%);
+    color: var(--pf56-text, #e7effa);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .025em;
+    cursor: pointer;
+    user-select: none;
+  }
+  #rightbar > .panel:not(.pf35-precision-panel) > .panelhead::after {
+    content: "−";
+    flex: 0 0 20px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--pf56-border, #3b4e66);
+    border-radius: 6px;
+    color: var(--pf56-accent, #8bc4ff);
+    font-size: 14px;
+    line-height: 1;
+  }
+  #rightbar > .panel.pf59-panel-collapsed > .panelhead { margin-bottom: -1px; border-bottom-color: transparent; }
+  #rightbar > .panel.pf59-panel-collapsed > .panelhead::after { content: "+"; }
+  #rightbar > .panel.pf59-panel-collapsed > :not(.panelhead) { display: none !important; }
+  #rightbar > .panel > .field,
+  #rightbar > .panel > .fieldrow,
+  #rightbar > .panel > .layeractions,
+  #rightbar > .panel > .muted,
+  #rightbar > .panel > details { min-width: 0; }
+  #rightbar > .panel .field { margin-block: 8px; }
+  #rightbar > .panel .fieldrow { gap: 8px; }
+  #rightbar > .panel input[type="range"] { accent-color: var(--pf56-accent, #8bc4ff); }
+}
+
+/* Mobile: keep the existing v39 mode tabs, but improve touch, spacing, and scroll containment. */
+@media (max-width: 760px), (max-width: 900px) and (any-pointer: coarse), (max-height: 520px) and (any-pointer: coarse) {
+  .pf56-stage-row.pf59-reference-closed { display: flex !important; flex: 1 1 100% !important; min-height: 0 !important; overflow: hidden !important; }
+  .pf56-stage-row.pf59-reference-closed > .stage {
+    display: block !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  .pf56-reference-dock.is-closed,
+  .pf56-reference-dock[hidden] {
+    position: absolute !important;
+    inset: auto auto auto auto !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+  #rightbar .pf59-panel-nav { display: none !important; }
+  #rightbar.pf59-mobile-organized .panel { scroll-margin-top: 10px; }
+  #rightbar.pf59-mobile-organized .panelhead { min-height: 43px; padding: 10px 11px; line-height: 1.35; }
+  #rightbar.pf59-mobile-organized .field { margin-block: 10px; }
+  #rightbar.pf59-mobile-organized .fieldrow { align-items: center; gap: 8px; }
+  #rightbar.pf59-mobile-organized .field label,
+  #rightbar.pf59-mobile-organized .fieldrow label { line-height: 1.4; }
+  #rightbar.pf59-mobile-organized .panel button,
+  #rightbar.pf59-mobile-organized .panel select,
+  #rightbar.pf59-mobile-organized .panel input[type="color"] { min-height: 44px; }
+  #rightbar.pf59-mobile-organized .panel input[type="range"] { min-height: 42px; }
+  #rightbar.pf59-mobile-organized .panel small,
+  #rightbar.pf59-mobile-organized .panel .muted { line-height: 1.55; }
+  .pf56-reference-head-actions button { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
+  .pf56-reference-dock.is-open { max-height: calc(100% - 12px); overscroll-behavior: contain; }
+}
+
+@media (max-width: 380px) and (orientation: portrait) {
+  #rightbar.pf59-mobile-organized .panel { padding: 10px; }
+  #rightbar.pf59-mobile-organized .fieldrow { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rightbar .pf59-panel-nav button,
+  #rightbar > .panel > .panelhead { transition: none !important; }
+}

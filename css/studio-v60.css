@@ -1,0 +1,24 @@
+/* v60: stable portrait reference workspace and compact editor quick tools. */
+.pf60-reference-fab{display:none;position:absolute;z-index:90;right:10px;top:10px;min-height:42px;padding:8px 12px;border:1px solid var(--pf56-border,#42546b);border-radius:11px;background:color-mix(in srgb,var(--pf56-ui,#172233) 92%,transparent);color:var(--pf56-text,#eff6ff);font:700 12px/1.2 system-ui,sans-serif;box-shadow:0 5px 18px #0004;backdrop-filter:blur(12px);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pf60-reference-fab[hidden]{display:none!important}
+.pf60-reference-fab.is-open{border-color:var(--pf56-accent,#8bc4ff);background:color-mix(in srgb,var(--pf56-accent,#8bc4ff) 18%,var(--pf56-ui,#172233))}
+.pf60-recipe-control{display:inline-flex;align-items:center;gap:5px;min-width:0;padding:0 5px;color:var(--pf56-text,#eff6ff);font-size:10px;font-weight:750}
+.pf60-recipe-control select{max-width:min(185px,25vw);min-height:34px;padding:5px 8px;border:1px solid var(--pf56-border,#42546b);border-radius:8px;background:var(--pf56-ui2,#223047);color:var(--pf56-text,#eff6ff);font-size:11px}
+.pf60-world-tools{display:inline-flex;gap:4px;align-items:center}
+.pf60-world-status{position:fixed;z-index:1200;left:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:min(92vw,560px);padding:5px 9px;border:1px solid #64748b66;border-radius:8px;background:#111c2bdc;color:#d6e8ff;font:600 10px/1.35 ui-monospace,monospace;pointer-events:none;backdrop-filter:blur(9px)}
+.pf60-world-status[hidden]{display:none!important}
+@media(max-width:760px) and (orientation:portrait){
+ .pf60-reference-fab{display:inline-flex;align-items:center;justify-content:center}
+ .pf56-stage-row{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain}
+ .pf56-stage-row>.stage{position:relative!important;display:block!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:260px!important;max-height:none!important;contain:layout paint}
+ .pf56-stage-row.pf59-reference-closed{display:flex!important;flex:1 1 100%!important;min-height:0!important;overflow:hidden!important}
+ .pf56-stage-row.pf59-reference-closed>.stage{flex:1 1 100%!important;height:100%!important;min-height:0!important}
+ #pf56ReferenceDock[hidden],#pf56ReferenceDock.is-closed{display:none!important;position:absolute!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;pointer-events:none!important;visibility:hidden!important}
+ #pf56ReferenceDock.is-open{position:relative!important;display:flex!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;max-height:43dvh!important;min-height:180px!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+ .pf56-reference-view{flex:0 0 min(27dvh,260px)!important;height:min(27dvh,260px)!important;min-height:150px!important;margin:0 8px!important}
+ .pf56-reference-settings{padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
+ .pf60-recipe-control{max-width:100%}.pf60-recipe-control>span{display:none}.pf60-recipe-control select{max-width:125px;min-height:38px;font-size:10px}
+ .pf60-world-tools{display:none!important}.pf60-world-status{bottom:calc(5px + env(safe-area-inset-bottom));font-size:9px}
+}
+@media(max-width:390px) and (orientation:portrait){.pf60-recipe-control select{max-width:108px}.pf60-reference-fab{min-height:40px;padding:7px 9px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pf60-reference-fab{transition:none!important}}
