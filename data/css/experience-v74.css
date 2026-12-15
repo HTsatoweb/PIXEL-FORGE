@@ -1,0 +1,165 @@
+/* PIXEL FORGE v74 — single-stage camera layout, compact controls and fit-safe editor. */
+
+/* NEO PRO CAMERA: the camera moved its legacy panels into the settings drawer.
+   The old 1fr + 390px grid therefore left an empty track; use the full viewport. */
+html[data-pf-global-page="camera"],
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell {
+  width:100%;height:100%;min-height:100%;overflow:hidden;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell {
+  display:flex;flex-direction:column;height:100dvh;min-height:100dvh;
+  overflow:hidden;overscroll-behavior:none;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell>.topbar {
+  position:relative;top:auto;z-index:60;flex:0 0 56px;height:56px;min-height:56px;
+  padding:0 clamp(8px,1.5vw,18px);gap:8px;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell>main.app {
+  display:block!important;position:relative;flex:1 1 auto;width:100%;height:calc(100dvh - 56px);
+  min-width:0;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell>main.app>.maincol {
+  display:flex;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;gap:0;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .viewcard {
+  display:flex;flex:1 1 auto;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;
+  border:0;border-radius:0;overflow:hidden;background:#02060a;
+}
+/* Status is carried by the compact floating HUD; removing these two legacy rows
+   gives the live image the pixels previously consumed by duplicated controls. */
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .viewhead,
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .viewfoot {display:none!important}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .stage {
+  position:relative;display:block;flex:1 1 auto;width:100%;height:100%;min-width:0;min-height:0;
+  max-height:none;aspect-ratio:auto!important;margin:0;overflow:hidden;isolation:isolate;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell #stage>video {
+  position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;
+  max-width:none;max-height:none;object-fit:contain;object-position:center center;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell #stage>.placeholder {z-index:8}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-overlay {
+  position:absolute!important;inset:0!important;z-index:20;display:grid!important;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
+  align-content:stretch;justify-content:stretch;align-items:stretch;gap:clamp(4px,.8dvh,9px);
+  width:100%;height:100%;min-width:0;min-height:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;
+  overflow:hidden;pointer-events:none;box-sizing:border-box;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow {
+  grid-row:1;grid-column:1;position:relative!important;inset:auto!important;transform:none!important;
+  justify-self:start;align-self:start;display:flex;flex-wrap:nowrap;gap:5px;width:max-content;max-width:100%;min-width:0;
+  padding:5px 7px;border:1px solid #ffffff30;border-radius:12px;
+  background:color-mix(in srgb,#07111e 70%,transparent);backdrop-filter:blur(12px);
+  overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;touch-action:pan-x;pointer-events:auto;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow::-webkit-scrollbar,
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher::-webkit-scrollbar,
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes::-webkit-scrollbar {display:none}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow button,
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-settings-button {
+  flex:0 0 auto;min-width:34px;min-height:32px;padding:4px 9px;border:1px solid #ffffff35;border-radius:9px;
+  background:#0a1420d9;color:#f1f6fc;font-size:11px;white-space:nowrap;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {
+  grid-row:3;grid-column:1;position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;
+  justify-self:center;align-self:center;display:flex;flex-wrap:nowrap;gap:4px;width:max-content;max-width:100%;min-width:0;
+  margin:0!important;padding:5px;border:1px solid #ffffff30;border-radius:14px;
+  background:color-mix(in srgb,#07111e 78%,transparent);backdrop-filter:blur(14px);
+  overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;touch-action:pan-x;pointer-events:auto;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button {
+  flex:0 0 auto;min-width:49px;min-height:34px;padding:5px 9px;border:1px solid #ffffff25;border-radius:9px;
+  background:#122235;color:#eaf2fb;font-size:9px;white-space:nowrap;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button b {color:var(--accent);font-size:10px}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {
+  grid-row:4;grid-column:1;position:relative!important;inset:auto!important;transform:none!important;
+  justify-self:center;align-self:end;display:grid!important;grid-template-columns:minmax(0,1fr) 66px auto!important;
+  align-items:center;gap:clamp(4px,.8vw,10px)!important;width:min(760px,100%);max-width:100%;min-width:0;
+  margin:0!important;padding:7px 9px;border:1px solid #ffffff30;border-radius:17px;
+  background:color-mix(in srgb,#07111e 84%,transparent);backdrop-filter:blur(16px);pointer-events:auto;box-sizing:border-box;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes {
+  display:flex;flex-wrap:nowrap!important;gap:4px;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;
+  white-space:nowrap;scrollbar-width:none;touch-action:pan-x;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes button {
+  flex:0 0 auto;min-height:31px;padding:5px 8px;font-size:9px;white-space:nowrap;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-big-shutter-wrap {display:grid;justify-items:center;gap:2px}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell #pfV68BigShutter {width:62px!important;height:62px!important;max-width:62px}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-right-actions {
+  display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:4px;min-width:0;white-space:nowrap;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-right-actions button {min-width:34px;min-height:32px;padding:4px 7px;font-size:9px}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-popover {
+  position:absolute!important;left:50%!important;right:auto!important;bottom:var(--pf-v74-tune-popover-bottom,118px)!important;
+  transform:translateX(-50%)!important;width:min(390px,calc(100% - 18px));max-width:calc(100% - 18px);
+  max-height:min(44dvh,360px);overflow:auto;overscroll-behavior:contain;z-index:70;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 18px 55px #0009;pointer-events:auto;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-popover[hidden],
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell #pfCamQuickTray[hidden] {display:none!important}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-camera-drawer {z-index:120}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-camera-drawer[hidden] {display:none!important}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .stage-bottom {z-index:12;bottom:calc(84px + env(safe-area-inset-bottom));left:14px;right:14px;opacity:.76}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .rec-indicator,
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .zoomtag {z-index:13}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-camera-copyright {z-index:90}
+
+@media (max-width:760px), (pointer:coarse) {
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>.topbar {flex-basis:50px;height:50px;min-height:50px;padding:0 7px;gap:5px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .brand {gap:6px;font-size:11px;letter-spacing:.5px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .brandmark {width:29px;height:29px;border-radius:8px;font-size:17px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .brand small {font-size:7px;letter-spacing:.8px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>.topbar .topright {gap:3px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>.topbar .topright .pill {display:none}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>.topbar button {min-height:29px;padding:4px 6px;font-size:9px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>main.app {height:calc(100dvh - 50px)}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-overlay {padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;gap:5px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow {max-width:calc(100vw - 12px);gap:3px;padding:4px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow button,
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-settings-button {min-width:29px;min-height:28px;padding:3px 6px;font-size:10px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {justify-self:stretch;width:100%;max-width:100%;gap:3px;padding:4px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button {min-width:46px;min-height:31px;padding:4px 7px;font-size:8px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {grid-template-columns:minmax(0,1fr) 56px auto!important;gap:3px!important;padding:5px 6px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes button {min-height:28px;padding:4px 6px;font-size:8px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell #pfV68BigShutter {width:52px!important;height:52px!important}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-right-actions {gap:2px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-right-actions button {min-width:29px;min-height:29px;padding:3px 5px;font-size:8px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-popover {width:min(380px,calc(100% - 12px));max-height:min(42dvh,320px)}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .stage-bottom {bottom:calc(78px + env(safe-area-inset-bottom));font-size:8px}
+}
+@media (max-width:390px) {
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>.topbar .brand small {display:none}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {grid-template-columns:minmax(0,1fr) 48px auto!important;padding:4px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell #pfV68BigShutter {width:46px!important;height:46px!important}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-right-actions button {min-width:25px;padding:2px 4px}
+}
+@media (max-height:540px) {
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>.topbar {flex-basis:44px;height:44px;min-height:44px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell>main.app {height:calc(100dvh - 44px)}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-overlay {gap:3px;padding-top:4px!important;padding-bottom:4px!important}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow {padding:2px 4px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {padding:2px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button {min-height:25px;padding:2px 5px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {padding:3px 5px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell #pfV68BigShutter {width:44px!important;height:44px!important}
+}
+
+/* Editor: keep the complete artboard in the workspace and never stretch its pixels. */
+html[data-pf-global-page="editor"] body #stage {min-width:0;min-height:0;overflow:hidden!important;position:relative;contain:layout paint}
+html[data-pf-global-page="editor"] body #stage>#display,
+html[data-pf-global-page="editor"] body #stage>#overlay {position:absolute!important;inset:0!important;display:block;max-width:none;max-height:none}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus {width:100%;height:100dvh;min-height:100dvh;overflow:hidden}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #app {width:100%;height:100dvh;min-height:100dvh;overflow:hidden}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus .workspace {position:fixed!important;inset:0!important;width:100vw;height:100dvh;min-height:0;overflow:hidden}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus .workspace>.center {display:flex!important;flex:1 1 100%;width:100vw;height:100dvh;min-width:0;min-height:0;overflow:hidden}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #stage {flex:1 1 auto;width:100%;height:100%;min-width:0;min-height:0;max-height:100dvh;overflow:hidden!important}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #stage>#display,
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #stage>#overlay {width:100%!important;height:100%!important;inset:0!important}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #pfV73EditorViewDock {z-index:2147482000}
+
+/* Shared compact density: no fixed-width children may push a page outside its viewport. */
+html,body {max-width:100%;}
+[data-pf-global-page] * {min-width:0;}

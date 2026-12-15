@@ -1,0 +1,42 @@
+/* PIXEL FORGE v75 — deterministic camera layout and editor viewport resilience. */
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-overlay {
+  grid-template-rows:minmax(34px,auto) minmax(0,1fr) minmax(36px,auto) minmax(62px,auto) !important;
+  row-gap:clamp(4px,.7dvh,8px) !important;
+  padding-top:max(7px,env(safe-area-inset-top)) !important;
+  padding-bottom:max(8px,env(safe-area-inset-bottom)) !important;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow,
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher,
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {min-height:0;max-height:none;box-sizing:border-box}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow {max-width:min(100%,760px);align-self:start;justify-self:start}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {max-width:min(100%,720px);justify-self:center;align-self:center}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {max-width:min(100%,780px);justify-self:center;align-self:end}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes {overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes button {scroll-snap-align:start}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-popover {max-height:min(42dvh,340px);overscroll-behavior:contain}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .stage-bottom {max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+@media (max-height:600px) {
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-overlay {
+    grid-template-rows:minmax(28px,auto) minmax(0,1fr) minmax(30px,auto) minmax(52px,auto) !important;
+    row-gap:3px !important;
+    padding:4px 7px max(4px,env(safe-area-inset-bottom)) !important;
+  }
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow {padding:3px 5px;gap:3px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-toprow button,
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-settings-button {min-height:27px;padding:2px 6px;font-size:9px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {padding:3px;gap:2px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button {min-height:28px;min-width:42px;padding:3px 6px;font-size:8px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {grid-template-columns:minmax(0,1fr) 52px auto!important;padding:4px 6px;gap:3px!important}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell #pfV68BigShutter {width:48px!important;height:48px!important;max-width:48px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes button {min-height:26px;padding:3px 6px;font-size:8px}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .stage-bottom {display:none}
+}
+@media (max-width:420px) {
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-bottomrow {grid-template-columns:minmax(0,1fr) 54px!important}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-right-actions {grid-column:1/-1;justify-content:center}
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-modes {max-width:100%;}
+}
+.pf-recent-camera-store-status {display:block;margin-top:3px;color:var(--muted,#8794a7);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #stage {contain:layout paint;overscroll-behavior:contain}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #pfV73EditorViewDock {padding:4px;opacity:.88}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #pfV73EditorViewDock button {min-height:32px}
