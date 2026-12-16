@@ -1,0 +1,62 @@
+/* PIXEL FORGE v79 — compact camera controls, full-frame previews and viewport fit. */
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {
+  order:1;flex:0 0 auto;align-self:center;display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(26px,auto);
+  gap:3px!important;width:min(720px,100%);max-width:calc(100vw - 14px);
+  max-height:66px;min-height:0;height:auto;box-sizing:border-box;
+  margin:0!important;padding:4px!important;overflow:hidden!important;
+  white-space:normal!important;touch-action:manipulation;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button {
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  width:100%;min-width:0;min-height:26px;height:100%;padding:3px 4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:clamp(7px,1.25vw,9px);line-height:1.05;box-sizing:border-box;
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button b {
+  min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(8px,1.35vw,10px);
+}
+html[data-pf-global-page="camera"] body.pf-v74-camera-shell #stage>video {
+  object-fit:contain!important;object-position:center center!important;
+}
+/* Preserve the complete captured frame in both camera and Home thumbnails. */
+html[data-pf-global-page="camera"] body .media-card img,
+html[data-pf-global-page="home"] .pf-recent-camera-card img,
+.pf-recent-camera-card img {
+  object-fit:contain!important;object-position:center center!important;background:#050a11;
+}
+.pf-recent-camera-card {display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;}
+.pf-recent-camera-card img,.pf-recent-camera-card video {
+  width:100%;height:auto;min-height:90px;max-height:220px;aspect-ratio:4/3;
+}
+/* The stage and both drawing canvases occupy the available viewport without crop. */
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #stage {
+  position:relative!important;flex:1 1 auto!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  overflow:hidden!important;
+}
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #stage>#display,
+html[data-pf-global-page="editor"] body.pf-v73-editor-focus #stage>#overlay {
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+}
+@media(max-width:520px) {
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {
+    width:calc(100vw - 12px);max-width:calc(100vw - 12px);grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:2px!important;padding:3px!important;max-height:64px;
+  }
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button {
+    min-height:25px;padding:2px 2px;font-size:7px;gap:2px;
+  }
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button b {font-size:8px;}
+  .pf-recent-camera-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-height:580px) {
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v68-camera-overlay {
+    gap:3px!important;padding-top:3px!important;padding-bottom:max(3px,env(safe-area-inset-bottom))!important;
+  }
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher {
+    max-height:62px;grid-auto-rows:minmax(24px,auto);padding:2px!important;gap:2px!important;
+  }
+  html[data-pf-global-page="camera"] body.pf-v74-camera-shell .pf-v69-tune-launcher button {min-height:24px;padding:2px;}
+}
