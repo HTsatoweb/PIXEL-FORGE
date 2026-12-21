@@ -1,0 +1,271 @@
+{
+  "version": "88.0.0",
+  "file_count": 53,
+  "files": [
+    {
+      "path": "credits.html",
+      "size": 5923,
+      "sha256": "39143918331fe0eacc7dafa1fc77d2d4e12059a0dce52b84839594f421d1502c"
+    },
+    {
+      "path": "data/assets/images/apple-touch-icon.png",
+      "size": 6382,
+      "sha256": "0c1deabbbfaf045fff39a2d65f3aeb8f8aa595c457f5ec42be1bc3e6e3207ee5"
+    },
+    {
+      "path": "data/assets/images/icon-192.png",
+      "size": 6708,
+      "sha256": "6f06b9453c51d02288d324b1d99d2e691be5c28843fca90e2a995340cbe1b18e"
+    },
+    {
+      "path": "data/assets/images/icon-512.png",
+      "size": 20328,
+      "sha256": "a9b5866b73685172f837dc2040fd7527cf06ba5b701f90f3929b1e6fc8c8dea8"
+    },
+    {
+      "path": "data/assets/images/icon.svg",
+      "size": 444,
+      "sha256": "3f27ec275e99f33df44dfbe34c466f22a0cf903bf1dba6ea1080a929b5a38cfc"
+    },
+    {
+      "path": "data/camera/index.html",
+      "size": 609469,
+      "sha256": "dd6cb5fc416fcff958397e49523e86b22bd5d91ca572136589dca9dce11daeba"
+    },
+    {
+      "path": "data/css/camera.bundle.css",
+      "size": 127588,
+      "sha256": "1dff9932f49db3139a8d6b68a53e9b9f62c99541d2a74777a323e672ee059142"
+    },
+    {
+      "path": "data/css/studio.bundle.css",
+      "size": 590298,
+      "sha256": "e1db7cf48d20914ec539a7126b14118f5459c7275e6e77351a2e1c7cf51f03a0"
+    },
+    {
+      "path": "data/docs/PROJECT_DOCUMENTATION_v88.md",
+      "size": 436793,
+      "sha256": "c7e8ea726c3f40c0004aa12a30e8e7a58655868d110b370e6ff61339e82b3f06"
+    },
+    {
+      "path": "data/docs/README_JA.md",
+      "size": 2793,
+      "sha256": "d6d015963e08d61446d20e77b9c2b69c71f3dc70ef9ced07bf0288111b865c87"
+    },
+    {
+      "path": "data/js/bundle-sources.archive.txt",
+      "size": 13305,
+      "sha256": "d8efaef37e3e82ae23c432f9e777ee4be0ff793b635700f887a9853b6d3ea0b7"
+    },
+    {
+      "path": "data/js/camera-extensions.bundle.js",
+      "size": 71136,
+      "sha256": "dbc8a879a1b4dabf5b82764fd831a9282e04488daa44a2cbd2f41a2368f40045"
+    },
+    {
+      "path": "data/js/camera-prelude.bundle.js",
+      "size": 49495,
+      "sha256": "b07feb75456879b3d15699691c167335c8b4cd6673c2ad4bba74fdac778fda45"
+    },
+    {
+      "path": "data/js/help-support.bundle.js",
+      "size": 75567,
+      "sha256": "bcf487d74d54133045abdc400146d669969807431b6bd8541233a95fb06c61be"
+    },
+    {
+      "path": "data/js/studio-editor.bundle.js",
+      "size": 1332087,
+      "sha256": "3798665418f6439412c6ee4ffd6eee5e62b51967699721fad0e9b4ad44d2b1c3"
+    },
+    {
+      "path": "data/js/studio-home.bundle.js",
+      "size": 1368380,
+      "sha256": "7ca5eb3601984f61f8534d1e9b72c637e6727fa193daabf5208dbcb52077f8aa"
+    },
+    {
+      "path": "data/js/water-worker-v8.js",
+      "size": 11784,
+      "sha256": "8afd25707dd05045d054e7354f5b01a4d0875d7feac91c57b90d048d356335a4"
+    },
+    {
+      "path": "data/tests/bundle-test-compat.cjs",
+      "size": 3077,
+      "sha256": "7afb12afae3cd9da1fd8d8b2f8b64c0b6bdb93bb8add1c229bac3f2e70686658"
+    },
+    {
+      "path": "data/tests/v59-regression-smoke.test.cjs",
+      "size": 9454,
+      "sha256": "7b36b959b0b6a8a04ad51bf90dd4291cd251f56ac987678e1f65bb9bdbb7fb1c"
+    },
+    {
+      "path": "data/tests/v60-infinite-world.test.cjs",
+      "size": 14211,
+      "sha256": "f648c301e3a6835264b41bb265bbdd8217e2fb76048721c1712820d2ed808fb8"
+    },
+    {
+      "path": "data/tests/v62-ui-catalog.test.cjs",
+      "size": 11505,
+      "sha256": "82352a1f8653604c34d8c3765ed382bc5f40bba389a6018203154d042e6c796c"
+    },
+    {
+      "path": "data/tests/v63-reliability.test.cjs",
+      "size": 10448,
+      "sha256": "b985732ec63e62c3c51a396e98ef44e5003a96b7a7ecb1c3865d4e1724e537ce"
+    },
+    {
+      "path": "data/tests/v64-theme-ui-modes.test.cjs",
+      "size": 8232,
+      "sha256": "219da7797c1c51e31289acaa55497575e12fa3927dbb21b8f1443f7fc05fd086"
+    },
+    {
+      "path": "data/tests/v65-panel-accordion.test.cjs",
+      "size": 9271,
+      "sha256": "c10fdc227d9b41705711378c781e4df0b6988db4ff599196f76ef92a46e9124e"
+    },
+    {
+      "path": "data/tests/v66-integration.test.cjs",
+      "size": 5670,
+      "sha256": "90c14aa052a01305b242a0ba4b5105d44ef12476d383d49b35cf4d4bccffe10a"
+    },
+    {
+      "path": "data/tests/v67-global-settings.test.cjs",
+      "size": 5305,
+      "sha256": "6778aa9bfe9221d3640cee1efc5fd3248f42110cec7393d7fdb6d9faee6dedaa"
+    },
+    {
+      "path": "data/tests/v68-modern-workflow.test.cjs",
+      "size": 7722,
+      "sha256": "11776928cf474b08e6aa3fc9f200252714aa67e53f4a8cd670156f9be5a17478"
+    },
+    {
+      "path": "data/tests/v71-camera-focus-zoom.test.cjs",
+      "size": 5235,
+      "sha256": "290a889c0348638d9e04f710984bf5552abd8cdb04bd00a602b40cee48e6770f"
+    },
+    {
+      "path": "data/tests/v71-precision-camera.test.cjs",
+      "size": 9986,
+      "sha256": "13fd609826b8ca4168f56ee7123f8513e03734ca08e968598f1f85e540cd1af5"
+    },
+    {
+      "path": "data/tests/v72-release.test.cjs",
+      "size": 6576,
+      "sha256": "48af12c03880788fa8b4cfbf1f3690b15d78115e6302ab163d751fa428139276"
+    },
+    {
+      "path": "data/tests/v73-experience.test.cjs",
+      "size": 5823,
+      "sha256": "f381ace509f3888624f19136bb25b0431b073c77232a6d901230358a207e74d8"
+    },
+    {
+      "path": "data/tests/v75-maintenance.test.cjs",
+      "size": 8693,
+      "sha256": "74e88b1a3ac6e7e2427a2a356a38caa6764d78fc49e7138832507818a126e121"
+    },
+    {
+      "path": "data/tests/v75-media-interop.test.cjs",
+      "size": 6535,
+      "sha256": "78dc090b164c369182a8406ae62a1b88e37455ca33801e71c7d7ac96b76964b7"
+    },
+    {
+      "path": "data/tests/v76-media-autosave.test.cjs",
+      "size": 10508,
+      "sha256": "11fb47fb9b3d14cdf1ba576244993e493031d0740176ab5793fb4d51ecd973e2"
+    },
+    {
+      "path": "data/tests/v78-artist-mode.test.cjs",
+      "size": 5991,
+      "sha256": "6b45cf1e7e90f4aeff95475d4a3a5e333bd28ca82a10c48931c6501d905f1777"
+    },
+    {
+      "path": "data/tests/v79-reliability.test.cjs",
+      "size": 4894,
+      "sha256": "596293af66d8358816229327d1c5912df0c6a8769967c14e6afe45882e36a8df"
+    },
+    {
+      "path": "data/tests/v80-mode-quest.test.cjs",
+      "size": 3755,
+      "sha256": "0378574449a051e21bf678f6615c40804a58e0a9a8e06202f00191a9ba3c495e"
+    },
+    {
+      "path": "data/tests/v81-performance-and-gallery.test.cjs",
+      "size": 3351,
+      "sha256": "807d4083d99506688df66c1ebf898fe6f1191a846780a44f53ab2830f4cd1759"
+    },
+    {
+      "path": "data/tests/v82-workspace-consistency.test.cjs",
+      "size": 3763,
+      "sha256": "687f5c893cfa0ed97961825d947435262013f2b2788a9eacf67771c902fadae0"
+    },
+    {
+      "path": "data/tests/v83-mode-palette.test.cjs",
+      "size": 5115,
+      "sha256": "0aa9e339daa7c2d40d9006bbca03cae820edcc4438fb6d1c342250f0b9e80079"
+    },
+    {
+      "path": "data/tests/v84-ui-reform.test.cjs",
+      "size": 3525,
+      "sha256": "d542697fdbbcd4ad640da06648b7041ded60dfa254fbc01c8066c5372d1a0e46"
+    },
+    {
+      "path": "data/tests/v85-storage-and-layout.test.cjs",
+      "size": 4069,
+      "sha256": "5e27d4c06cdb6a33802907d437072e0f730d3df73ab56c11d8ebea53aeddd212"
+    },
+    {
+      "path": "data/tests/v86-repair.test.cjs",
+      "size": 3664,
+      "sha256": "85df28f6ce752cee7196bcdb620322e5491db4a78f8e5291b8b840d3bc95316f"
+    },
+    {
+      "path": "data/tests/v87-storage-ui.test.cjs",
+      "size": 2696,
+      "sha256": "51fb498da4b356bd5f6f8342065de7da1166b59a42f7a9a7a680edf90c522dd5"
+    },
+    {
+      "path": "data/tests/v88-feature-suite.test.cjs",
+      "size": 6730,
+      "sha256": "f7258639869690536e9f5590c95cad9f48db1f08079b1438ada8b4cffb11893d"
+    },
+    {
+      "path": "editor.html",
+      "size": 134796,
+      "sha256": "5d727db00cbfdd25665590cb65cbf83802284ee18256b52401aa2dde3f53d19c"
+    },
+    {
+      "path": "help.html",
+      "size": 90360,
+      "sha256": "c9a0ba717928c866ff82aac81c50cab0ed4b1d4dc5600840460b66cfbcbf1f74"
+    },
+    {
+      "path": "index.html",
+      "size": 134662,
+      "sha256": "9d1197e62db872738fe115cd1287889026b6f58048a3ffb250a9d5255410de01"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 848,
+      "sha256": "6f6cacdf542452f44604279dad6305210f5d276dc6e38ab7e4be8ea8b1f721f0"
+    },
+    {
+      "path": "run_local_server.bat",
+      "size": 743,
+      "sha256": "12d35713621e9a940ef079824f43bf6b46658b51d32f2b3fe0298b3cb136f54c"
+    },
+    {
+      "path": "run_local_server.sh",
+      "size": 482,
+      "sha256": "96eb8a36c2e2a63e3208b2f699fb4026b592f7f6a0629ed387620d87c330f0b4"
+    },
+    {
+      "path": "server.py",
+      "size": 1680,
+      "sha256": "e6d89e9b169486a84ae2983d229d36734684b97cf2e7d35dddbed787839739a9"
+    },
+    {
+      "path": "sw.js",
+      "size": 9103,
+      "sha256": "a270f2b2d0619adc9b99013818cf8a850a570153b3cff8356b20e16bfd926f7c"
+    }
+  ]
+}
