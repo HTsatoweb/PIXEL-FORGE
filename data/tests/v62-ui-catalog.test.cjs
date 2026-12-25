@@ -197,7 +197,7 @@ test('v62 styles and scripts are loaded once and precached with a fresh cache na
   assert.equal(new Set(styles).size, styles.length);
   assert.match(html, /studio-home\.bundle\.js/);
   assert.match(html, /studio\.bundle\.css/);
-  assert.match(sw, /pixel-forge-v90.0.0/);
+  assert.match(sw, /pixel-forge-v92.0.0/);
   assert.match(sw, /\.\/data\/css\/studio\.bundle\.css/);
   assert.match(sw, /\.\/data\/js\/studio-home\.bundle\.js/);
   assert.match(html, /total=1,done=false/);

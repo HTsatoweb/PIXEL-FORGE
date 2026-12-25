@@ -50,12 +50,12 @@ test('v81 editor reports subpixel coordinates without throttling stylus stroke s
   assert.match(app, /toFixed\(2\)/);
   assert.match(app, /const minSampleGap=Math\.max\(\.035,Math\.min\(\.8,/);
   assert.match(app, /getCoalescedEvents\?\.\(\)/);
-  assert.match(app, /PF_APP_RELEASE='90\.0\.0'/);
+  assert.match(app, /PF_APP_RELEASE='92\.0\.0'/);
 });
 
 test('v81 service worker precaches the new home runtime and uses a new cache namespace', () => {
   const sw = read('sw.js');
-  assert.match(sw, /CACHE_NAME = 'pixel-forge-v90\.0\.0'/);
+  assert.match(sw, /CACHE_NAME = 'pixel-forge-v92\.0\.0'/);
   assert.match(sw, /\.\/data\/js\/home-camera-recent-v81\.js/);
   assert.ok(fs.existsSync(path.join(root, 'data/js/home-camera-recent-v81.js')));
 });

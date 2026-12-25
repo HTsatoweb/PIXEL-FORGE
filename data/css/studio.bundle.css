@@ -6322,3 +6322,50 @@ a.pf-copyright-mark{pointer-events:auto!important;cursor:pointer;text-decoration
  .pf-home-download-ready-inner{align-items:stretch}
  .pf-home-download-ready-inner>*{width:100%}
 }
+
+
+/* PIXEL FORGE STUDIO v91 · configurable render core settings */
+.pf-render-settings{margin:14px 0;padding:14px;border:1px solid rgba(125,157,194,.28);border-radius:14px;background:rgba(90,120,155,.075);display:grid;gap:12px;min-width:0}
+.pf-render-settings-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pf-render-settings-heading>div{display:grid;gap:4px;min-width:0}
+.pf-render-settings-heading b{font-size:13px;color:var(--text-primary,#edf2f8)}
+.pf-render-settings-heading small,.pf-render-settings>p{font-size:11px;line-height:1.55;color:var(--text-muted,#9aa9bb)}
+.pf-render-settings-heading>span{flex:0 0 auto;border:1px solid rgba(113,157,205,.32);border-radius:999px;padding:4px 7px;font-size:9px;letter-spacing:.08em;color:var(--accent,#8bb8ef)}
+.pf-render-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf-render-settings-grid label{display:grid;gap:5px;min-width:0;font-size:11px;color:var(--text-secondary,#bdc8d7)}
+.pf-render-settings-grid select{width:100%;min-width:0;max-width:100%;font:inherit;font-size:11px}
+.pf-render-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.pf-render-status-row small{min-width:0;overflow-wrap:anywhere;font-size:10px;line-height:1.5;color:var(--text-muted,#9aa9bb)}
+.pf-render-status-row button{flex:0 0 auto;border:1px solid rgba(125,157,194,.38);border-radius:8px;padding:7px 10px;background:rgba(100,140,185,.12);color:var(--text-primary,#edf2f8);font-size:10px;cursor:pointer}
+.pf-render-settings>p{margin:0}
+@media(max-width:560px){.pf-render-settings{padding:11px}.pf-render-settings-grid{grid-template-columns:minmax(0,1fr)}.pf-render-status-row{align-items:stretch;flex-direction:column}.pf-render-status-row button{width:100%}}
+
+
+/* PIXEL FORGE STUDIO v92 — consistent theme propagation and full-workspace presentation. */
+body.pf-engine-full{--pf-mode-accent:#59d5c6}
+body.pf-engine-full .pf-mode-workbench{border-color:color-mix(in srgb,var(--accent) 48%,var(--line));box-shadow:0 9px 28px color-mix(in srgb,var(--accent) 10%,transparent)}
+body.pf-engine-full .pf-wb-head-full{align-items:center;justify-content:space-between;gap:14px}
+body.pf-engine-full .pf-full-mode-status{display:inline-flex;align-items:center;min-height:30px;padding:6px 11px;border:1px solid color-mix(in srgb,var(--accent) 46%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--panel2));color:var(--accent);font-size:10px;font-weight:800;white-space:nowrap}
+.pf-full-workspace{display:grid;gap:11px;min-width:0}
+.pf-full-workspace-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel2));color:var(--text)}
+.pf-full-workspace-intro>div{min-width:0}.pf-full-workspace-intro b{font-size:10px;letter-spacing:.12em;color:var(--accent)}
+.pf-full-workspace-intro p{margin:4px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
+.pf-full-workspace-intro>span{flex:0 0 auto;padding:6px 9px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:999px;color:var(--accent);font-size:10px;font-weight:800}
+.pf-full-workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pf-full-workspace-grid>section{min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel2) 72%,transparent)}
+.pf-full-workspace-grid h3{margin:0 0 8px;color:var(--text);font-size:11px}
+.pf-full-workspace-grid .pf-wb-actions{gap:6px}
+.pf-full-workspace-grid .pf-wb-btn{flex:1 1 auto;min-width:88px}
+body[class*="pf-theme-"] :is(.topbar,.leftbar,.rightbar,.contextbar,.bottombar){border-color:var(--line);color:var(--text)}
+body[class*="pf-theme-"] :is(#rightbar>.panel,#rightbar .panel,.pf-settings-modal,.pf-command-dialog,.pf-diagnostics-modal,.pf-ui-dialog,.pf62-catalog-dialog,.pf63-hub-dialog,.pf64-mode-dialog,.pf-mode-workbench,.pf-wb-module,.pf-v69-drawer-sheet){background:var(--panel);border-color:var(--line);color:var(--text)}
+body[class*="pf-theme-"] :is(.panelhead,.paneltitle,.pf-settings-modal header,.pf-settings-modal footer,.pf-command-head,.pf-command-foot,.pf-ui-dialog-head,.pf-mode-workbench .pf-wb-head){border-color:var(--line);color:var(--text)}
+body[class*="pf-theme-"] :is(.panelbody,.pf-setting-row,.pf-setting-group,.pf-ui-pref,.pf-ui-advanced,.pf-full-workspace-grid>section){color:var(--text)}
+body[class*="pf-theme-"] :is(.pf-settings-modal input:not([type=range]):not([type=color]),.pf-settings-modal select,.pf-settings-modal textarea,.pf-command-search input,.pf-wb-content input:not([type=range]):not([type=color]),.pf-wb-content select,.pf-wb-content textarea,.pf-ui-pref select){background:var(--panel2);color:var(--text);border-color:var(--line)}
+body[class*="pf-theme-"] :is(.pf-settings-modal button,.pf-command-dialog button,.pf-ui-dialog button,.pf64-mode-dialog button,.pf-wb-btn){border-color:var(--line);color:var(--text)}
+body[class*="pf-theme-"] :is(.pf-setting-row small,.pf-setting-group p,.pf-wb-description p,.pf-wb-note,.pf-full-workspace-intro p,.pf-ui-pref-label,.pf-ui-device-row>span){color:var(--muted)}
+body[class*="pf-theme-"] :is(.pf-ui-context-tabs,.pf-ui-device-row>div,.pf-ui-advanced,.pf-ui-list-group h3){background:var(--panel2);border-color:var(--line);color:var(--text)}
+body[class*="pf-theme-"] :is(.pf-command-item,.pf-ui-item-label,.pf-wb-module-title){color:var(--text)}
+body[class*="pf-theme-"] :is(.pf-command-item[aria-selected="true"],.pf64-mode-card[aria-pressed="true"],.pf-ui-context-tabs button[aria-pressed="true"]){background:color-mix(in srgb,var(--accent) 16%,var(--panel2));border-color:var(--accent);color:var(--text)}
+@media(max-width:900px){.pf-full-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pf-full-workspace-intro{align-items:flex-start;flex-direction:column}.pf-full-workspace-grid{grid-template-columns:1fr}.pf-full-workspace-grid .pf-wb-btn{min-width:calc(50% - 6px)}}
+@media(prefers-reduced-motion:reduce){.pf-full-workspace *{animation:none!important;transition:none!important}}

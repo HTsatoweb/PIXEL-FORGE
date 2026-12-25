@@ -147,12 +147,12 @@ test('feature finder indexes existing controls and supports keyboard, focus and 
 
 test('app ready event occurs after startup restore and service worker cache v63 includes new assets',()=>{
   assert.match(app,/pf:app-ready/);
-  assert.match(sw,/pixel-forge-v90.0.0/);
+  assert.match(sw,/pixel-forge-v92.0.0/);
   assert.match(sw,/\.\/data\/css\/studio\.bundle\.css/);
   assert.match(sw,/\.\/data\/js\/studio-home\.bundle\.js/);
   assert.match(html,/studio-home\.bundle\.js/);
   assert.match(html,/studio\.bundle\.css/);
-  assert.match(manifest,/v90\.0/);
+  assert.match(manifest,/v92\.0/);
 });
 
 test('theme and compact display settings remain backwards compatible with v62 options',()=>{

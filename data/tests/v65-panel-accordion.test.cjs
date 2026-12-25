@@ -164,7 +164,7 @@ test('v65 assets are loaded once, precached, and the startup meter includes the 
   assert.equal((html.match(/panel-accordion-v65\.css/g) || []).length, 1);
   assert.equal((html.match(/panel-accordion-v65\.js/g) || []).length, 1);
   assert.match(html, /total=1,done=false/);
-  assert.match(sw, /pixel-forge-v90.0.0/);
+  assert.match(sw, /pixel-forge-v92.0.0/);
   assert.match(sw, /\.\/data\/css\/panel-accordion-v65\.css/);
   assert.match(sw, /\.\/data\/js\/panel-accordion-v65\.js/);
   assert.match(html, /app-integration-v66\.js/);

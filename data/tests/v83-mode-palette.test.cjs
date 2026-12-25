@@ -75,11 +75,11 @@ test('v83 keeps ARTIST QUEST in the settings panel and connects its palette miss
 
 test('v83 offline shell cache and release metadata include the new palette assets', () => {
   const sw = read('sw.js');
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
   assert.match(sw, /\.\/data\/css\/studio\.bundle\.css/);
   assert.match(sw, /\.\/data\/js\/studio-editor\.bundle\.js/);
-  assert.match(read('data/js/app.js'), /PF_APP_RELEASE='90\.0\.0'/);
-  assert.match(read('manifest.webmanifest'), /PIXEL FORGE STUDIO v90\.0/);
+  assert.match(read('data/js/app.js'), /PF_APP_RELEASE='92\.0\.0'/);
+  assert.match(read('manifest.webmanifest'), /PIXEL FORGE STUDIO v92\.0/);
 });
 
 

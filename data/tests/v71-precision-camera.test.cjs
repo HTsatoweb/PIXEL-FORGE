@@ -129,13 +129,13 @@ test('old version-specific Markdown files are removed and HELP points only to cu
   assert.deepEqual(oldMarkdown,[]);
   const help = read('help.html');
   assert.match(help,/id="release-v74"/);
-  assert.ok(help.includes('PROJECT_DOCUMENTATION_v90.md'));
+  assert.ok(help.includes('PROJECT_DOCUMENTATION_v91.md'));
   for (const name of ['CHANGELOG_v66_JA.md','CHANGELOG_v68_JA.md','TEST_RESULTS_v68_JA.md']) assert.ok(!help.includes(name));
 });
 
 test('service worker caches v72 camera/precision modules and every referenced local resource exists', () => {
   const sw = read('sw.js');
-  assert.match(sw,/const CACHE_NAME = 'pixel-forge-v90.0.0'/);
+  assert.match(sw,/const CACHE_NAME = 'pixel-forge-v92.0.0'/);
   const cacheBody = [(sw.match(/const CORE_FILES = \[(.*?)\];/s)||[])[1]||'', (sw.match(/const OPTIONAL_FILES = \[(.*?)\];/s)||[])[1]||''].join('\n');
   const refs = [...cacheBody.matchAll(/"(\.\/[^"]+)"/g)].map(m=>m[1]);
   assert.ok(refs.length>=15);

@@ -223,8 +223,8 @@ test('HTML and service worker include the v61 modules and bump the cache name', 
   assert.match(html, /studio-v60\.js/);
   assert.match(html, /studio-v61\.js/);
   assert.match(html, /studio-v62\.js/);
-  assert.match(sw, /pixel-forge-v90.0.0/);
-  assert.match(html, /Web Studio Edition v90\.0/);
+  assert.match(sw, /pixel-forge-v92.0.0/);
+  assert.match(html, /Web Studio Edition v92\.0/);
   assert.ok(fs.existsSync(path.join(root, 'data/docs/CHANGELOG_v78_JA.md')));
   assert.ok(!fs.existsSync(path.join(root, 'data/docs/CHANGELOG_v68_JA.md')));
   assert.match(sw, /\.\/data\/css\/studio-v60\.css/);

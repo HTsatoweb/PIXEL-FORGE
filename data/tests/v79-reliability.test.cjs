@@ -81,7 +81,7 @@ test('all runtime pages load the v79 override and service worker caches the new 
   assert.match(read('editor.html'), /data\/css\/experience-v79\.css/);
   assert.match(camera, /\.\.\/css\/experience-v79\.css/);
   assert.match(camera, /camera-reliability-v79\.js/);
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
   assert.match(sw, /data\/css\/experience-v79\.css/);
   assert.match(sw, /data\/js\/camera-reliability-v79\.js/);
   for (const rel of ['data/css/experience-v79.css', 'data/js/camera-reliability-v79.js']) {

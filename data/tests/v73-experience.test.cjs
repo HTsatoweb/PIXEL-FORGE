@@ -93,6 +93,6 @@ test('v73 scripts and shared stylesheet are connected to the relevant HTML pages
   assert.match(read('editor.html'), /editor-recipes-v73\.js/);
   assert.match(read('data/camera/index.html'), /camera-recipes-v73\.js/);
   const sw=read('sw.js');
-  assert.match(sw, /CACHE_NAME = 'pixel-forge-v90.0.0'/);
+  assert.match(sw, /CACHE_NAME = 'pixel-forge-v92.0.0'/);
   for(const asset of ['experience-v73.css','editor-recipes-v73.js','camera-recipes-v73.js'])assert.match(sw,new RegExp(asset.replaceAll('.','\\.')));
 });

@@ -162,7 +162,7 @@ test('runtime shell includes and precaches the v59 repair modules', () => {
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.match(html, /reference-ui-repair-v59\.css/);
   assert.match(html, /reference-ui-repair-v59\.js/);
-  assert.match(worker, /pixel-forge-v90.0.0/);
+  assert.match(worker, /pixel-forge-v92.0.0/);
   assert.match(worker, /reference-ui-repair-v59\.css/);
   assert.match(worker, /reference-ui-repair-v59\.js/);
 });

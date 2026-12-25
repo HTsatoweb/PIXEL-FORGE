@@ -1,7 +1,7 @@
 {
-  "name": "PIXEL FORGE STUDIO v90.0",
-  "short_name": "PIXEL FORGE v90",
-  "description": "写真・ZIP保存、無限キャンバスの表示領域拡張、スマホ・PC UIを強化したクリエイティブスタジオ。",
+  "name": "PIXEL FORGE STUDIO v92.0",
+  "short_name": "PIXEL FORGE v92",
+  "description": "全機能互換を維持した描画エンジン切替、描画安定化、保存再試行を備えたクリエイティブスタジオ。",
   "lang": "ja-JP",
   "start_url": "./",
   "scope": "./",

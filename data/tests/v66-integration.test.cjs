@@ -94,6 +94,6 @@ test('v66 assets are counted in startup progress and included in offline cache',
   assert.match(sw, /const relativePath = url\.pathname\.startsWith\(scopeURL\.pathname\)/);
   assert.match(sw, /cache\.put\(cachePath, copy\)/);
   assert.doesNotMatch(sw, /cache\.put\('\.\/index\.html', copy\)/);
-  assert.match(sw, /pixel-forge-v90.0.0/);
+  assert.match(sw, /pixel-forge-v92.0.0/);
   for (const rel of ['./editor.html','./data/camera/index.html','./data/css/app-integration-v66.css','./data/js/app-integration-v66.js']) assert.ok(sw.includes(rel));
 });

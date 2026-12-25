@@ -56,10 +56,10 @@ test('v80 release pages, offline cache and docs include the new modules', () => 
     assert.match(html, /studio-(?:home|editor)\.bundle\.js/);
   }
   const sw = read('sw.js');
-  assert.match(sw, /CACHE_NAME = 'pixel-forge-v90\.0\.0'/);
+  assert.match(sw, /CACHE_NAME = 'pixel-forge-v92\.0\.0'/);
   for (const asset of ['./data/css/studio.bundle.css','./data/js/studio-home.bundle.js','./data/js/studio-editor.bundle.js','./data/js/camera-extensions.bundle.js','./data/docs/PROJECT_DOCUMENTATION_v88.md']) {
     assert.ok(sw.includes(asset), `service worker includes ${asset}`);
     assert.ok(fs.existsSync(path.join(root, asset.slice(2))), `${asset} exists`);
   }
-  assert.match(read('data/js/app.js'), /PF_APP_RELEASE='90\.0\.0'/);
+  assert.match(read('data/js/app.js'), /PF_APP_RELEASE='92\.0\.0'/);
 });

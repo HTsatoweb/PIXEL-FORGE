@@ -65,7 +65,7 @@ test('v85 roots expose the same camera gallery, settings integration and release
   assert.match(editor, /studio-editor\.bundle\.js/);
   assert.match(camera, /camera-prelude\.bundle\.js/);
   assert.match(camera, /camera-extensions\.bundle\.js/);
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
   for (const file of ['data/css/studio.bundle.css','data/js/studio-home.bundle.js','data/js/studio-editor.bundle.js','data/docs/PROJECT_DOCUMENTATION_v88.md']) {
     assert.ok(fs.existsSync(path.join(root, file)), file + ' is retained in a bundle/archive');
     assert.ok(sw.includes('./' + file), file + ' is mapped to its consolidated bundle/archive');

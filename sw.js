@@ -1,5 +1,5 @@
-/* PIXEL FORGE STUDIO v90 — consolidated offline app shell with GPU presentation module. */
-const CACHE_NAME = 'pixel-forge-v90.0.0';
+/* PIXEL FORGE STUDIO v92 — consolidated offline app shell with GPU presentation module. */
+const CACHE_NAME = 'pixel-forge-v92.0.0';
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const CORE_FILES = [
   "./data/css/camera.bundle.css",
   "./data/js/studio-home.bundle.js",
   "./data/js/studio-editor.bundle.js",
-  "./data/js/gpu-renderer-v89.js",
+  "./data/js/render-engine-v91.js",
   "./data/js/camera-prelude.bundle.js",
   "./data/js/camera-extensions.bundle.js",
   "./data/js/help-support.bundle.js",
@@ -24,9 +24,9 @@ const CORE_FILES = [
 ];
 const OPTIONAL_FILES = [
   "./data/docs/README_JA.md",
-  "./data/docs/PROJECT_DOCUMENTATION_v90.md",
+  "./data/docs/PROJECT_DOCUMENTATION_v92.md",
   "./data/docs/PROJECT_DOCUMENTATION_v88.md",
-  "./data/docs/FILE_MANIFEST_v90.json"
+  "./data/docs/FILE_MANIFEST_v92.json"
 ];
 
 self.addEventListener('install', event => {
@@ -65,8 +65,8 @@ self.addEventListener('fetch', event => {
   event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => { if (response && response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request,response.clone())).catch(()=>{}); return response; })));
 });
 
-/* v89 GPU renderer source: ./data/js/gpu-renderer-v89.js
- * Consolidated module source map (not cache URLs):
+/* v92 full workspace and theme refinements; renderer module remains v91: ./data/js/render-engine-v91.js
+ * Historical consolidated module source map (not cache URLs):
  * ./data/docs/CHANGELOG_v78_JA.md
  * ./data/docs/CHANGELOG_v79_JA.md
  * ./data/docs/CHANGELOG_v80_JA.md

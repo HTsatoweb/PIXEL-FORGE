@@ -396,7 +396,7 @@
     const missingLocalScripts = [...document.scripts].filter(node => node.hasAttribute('data-pf-required') && !node.getAttribute('src')).map(node => node.outerHTML.slice(0, 100));
     const hasGlobalSettings = !!window.PF_GLOBAL_SETTINGS?.get;
     const theme = window.PF_GLOBAL_SETTINGS?.get?.()?.theme || document.documentElement.dataset.pfTheme || null;
-    return { version: '72.0.0', page, hasGlobalSettings, theme, duplicateScripts, missingLocalScripts, ok: hasGlobalSettings && duplicateScripts.length === 0 && missingLocalScripts.length === 0 };
+    return { version: '72.0.0', page, hasGlobalSettings, theme, settingsSearch: !!$('pfV92SettingsSearch'), duplicateScripts, missingLocalScripts, ok: hasGlobalSettings && duplicateScripts.length === 0 && missingLocalScripts.length === 0 };
   }
 
   function installCamera() {
@@ -406,9 +406,50 @@
 
     const drawer = document.createElement('div');
     drawer.id = 'pfV69CameraDrawer'; drawer.className = 'pf-v69-camera-drawer'; drawer.hidden = true;
-    drawer.innerHTML = `<button type="button" class="pf-v69-drawer-scrim" data-pf-v69-drawer-close aria-label="設定を閉じる"></button><section class="pf-v69-drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="pfV69DrawerTitle"><header class="pf-v69-drawer-head"><div><small>NEO PRO CAMERA · CONTROL CENTRE</small><strong id="pfV69DrawerTitle">撮影設定・ライブラリ</strong></div><button type="button" class="pf-v69-drawer-close" data-pf-v69-drawer-close aria-label="閉じる">×</button></header><div class="pf-v69-drawer-scroll" id="pfV69DrawerScroll"></div></section>`;
+    drawer.innerHTML = `<button type="button" class="pf-v69-drawer-scrim" data-pf-v69-drawer-close aria-label="設定を閉じる"></button><section class="pf-v69-drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="pfV69DrawerTitle"><header class="pf-v69-drawer-head"><div><small>NEO PRO CAMERA · CONTROL CENTRE</small><strong id="pfV69DrawerTitle">撮影設定・ライブラリ</strong></div><button type="button" class="pf-v69-drawer-close" data-pf-v69-drawer-close aria-label="閉じる">×</button><div class="pf-v92-settings-search-wrap"><input type="search" id="pfV92SettingsSearch" class="pf-v92-settings-search" placeholder="設定を検索（例：テーマ・FPS・保存・ISO）" aria-label="カメラ設定を検索" autocomplete="off"><div id="pfV92SettingsSearchResults" class="pf-v92-settings-search-results" role="listbox" hidden></div></div></header><div class="pf-v69-drawer-scroll" id="pfV69DrawerScroll"></div></section>`;
     document.body.append(drawer);
     const scroll = $('pfV69DrawerScroll');
+    // Search the actual existing setting controls and navigate to their owning tab.
+    // This is navigation only: no control is cloned, hidden, or given duplicate listeners.
+    const settingsSearch = $('pfV92SettingsSearch'), settingsResults = $('pfV92SettingsSearchResults');
+    function searchLabel(node) {
+      if (node.matches('.paneltitle')) return (node.innerText || node.textContent || '').trim();
+      if (node.matches('.workflow-box h4,.feature-group h4,.studio-box h4')) return (node.innerText || node.textContent || '').trim();
+      const label = node.querySelector?.('label');
+      const text = (label?.innerText || label?.textContent || node.innerText || node.textContent || '').replace(/\s+/g,' ').trim();
+      return text.slice(0,120);
+    }
+    function searchTarget(node) {
+      const pane = node.closest?.('.tabpane');
+      if (pane) {
+        const panel = pane.closest('.panel,.workflow-panel,.studio-box');
+        const suffix = pane.id.replace(/^(?:tab-|[A-Za-z]+Tab-)/,'');
+        const buttons = [...(panel?.querySelectorAll?.('.subtabs button,[data-tab],[data-display-tab],[data-video-tab],[data-network-tab],[data-media-tab],[data-flash-tab]') || [])];
+        const tab = buttons.find(button => Object.values(button.dataset || {}).includes(suffix));
+        tab?.click();
+      }
+      const target = node.matches?.('.field,.checkrow') ? (node.querySelector('input,select,textarea,button') || node) : (node.querySelector?.('input,select,textarea,button') || node);
+      target.scrollIntoView?.({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+      if (target.matches?.('input,select,textarea,button')) target.focus?.({preventScroll:true});
+    }
+    function renderSettingsSearch() {
+      if (!settingsSearch || !settingsResults) return;
+      const query = settingsSearch.value.trim().toLocaleLowerCase('ja');
+      settingsResults.replaceChildren();
+      if (!query) { settingsResults.hidden = true; return; }
+      const selectors = '.paneltitle,.field,.checkrow,.workflow-box h4,.feature-group h4,.studio-box h4';
+      const entries = [...scroll.querySelectorAll(selectors)].map(node=>({node,label:searchLabel(node)})).filter(item=>item.label && item.label.toLocaleLowerCase('ja').includes(query)).slice(0,10);
+      if (!entries.length) {
+        const empty = document.createElement('div'); empty.className='pf-v92-settings-search-empty'; empty.textContent='一致する設定はありません。別の言葉で検索してください。'; settingsResults.append(empty);
+      } else entries.forEach(({node,label})=>{
+        const button=document.createElement('button');button.type='button';button.setAttribute('role','option');button.textContent=label;
+        button.addEventListener('click',()=>{searchTarget(node);settingsResults.hidden=true;settingsSearch.value=label;});settingsResults.append(button);
+      });
+      settingsResults.hidden=false;
+    }
+    settingsSearch?.addEventListener('input',renderSettingsSearch);
+    settingsSearch?.addEventListener('keydown',event=>{if(event.key==='Escape'){settingsResults.hidden=true;settingsSearch.blur();}else if(event.key==='Enter'){const first=settingsResults.querySelector('button');first?.click();event.preventDefault();}});
+    document.addEventListener('pointerdown',event=>{if(!event.target.closest?.('.pf-v92-settings-search-wrap')&&settingsResults)settingsResults.hidden=true;});
 
     // Keep all original camera panels and their existing listeners/IDs; only relocate them.
     [...maincol.children].forEach(node => { if (!node.classList.contains('viewcard')) aside.append(node); });

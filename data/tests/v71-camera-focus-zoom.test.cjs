@@ -70,7 +70,7 @@ test('bottom quick controls remain compact, responsive and close on preview tap'
 test('v72 release documentation and service worker all point to the current shared modules', () => {
   const sw = read('sw.js');
   const help = read('help.html');
-  assert.match(sw, /pixel-forge-v90.0.0/);
+  assert.match(sw, /pixel-forge-v92.0.0/);
   for (const asset of ['./data/css/precision-camera-ui-v72.css','./data/js/interop-precision-v72.js','./data/docs/CHANGELOG_v78_JA.md','./data/docs/IMPLEMENTATION_SCOPE_v78_JA.md','./data/docs/TEST_RESULTS_v78_JA.md','./data/docs/FILE_MANIFEST_v78.json']) {
     assert.ok(sw.includes(asset), `service worker lists ${asset}`);
     assert.ok(fs.existsSync(path.join(root, asset.slice(2))), `exists ${asset}`);

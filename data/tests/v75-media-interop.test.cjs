@@ -108,7 +108,7 @@ test('editor full-view fitting resizes the infinite-world active window to the s
 
 test('service worker caches the current media contract and release documentation', () => {
   const sw = read('sw.js');
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
   assert.match(sw, /\.\/data\/js\/camera-media-store-v76\.js/);
   assert.match(sw, /\.\/data\/js\/camera-recovery-v76\.js/);
   assert.match(sw, /\.\/data\/docs\/FILE_MANIFEST_v83\.json/);

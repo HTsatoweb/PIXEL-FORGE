@@ -59,7 +59,7 @@ test('all four entry pages have unique IDs', () => {
 
 test('v76 service worker precaches current migrated resources', () => {
   const sw = read('sw.js');
-  assert.match(sw, /CACHE_NAME = 'pixel-forge-v90\.0\.0'/);
+  assert.match(sw, /CACHE_NAME = 'pixel-forge-v92\.0\.0'/);
   for (const name of ['CORE_FILES','OPTIONAL_FILES']) {
     const body = sw.match(new RegExp(`const ${name} = \\[(.*?)\\];`, 's'))?.[1];
     assert.ok(body, `${name} defined`);
@@ -75,7 +75,7 @@ test('v76 service worker precaches current migrated resources', () => {
 
 test('PWA manifest icons resolve from the data folder', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  assert.equal(manifest.name, 'PIXEL FORGE STUDIO v90.0');
+  assert.equal(manifest.name, 'PIXEL FORGE STUDIO v92.0');
   for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root,icon.src)), icon.src);
 });
 
@@ -150,14 +150,14 @@ test('v76 release help and README document shared camera storage contract', () =
 
 test('v88 SHA-256 file manifest covers every shipped file except itself', () => {
   const crypto = require('node:crypto');
-  const manifest = JSON.parse(read('data/docs/FILE_MANIFEST_v90.json'));
+  const manifest = JSON.parse(read('data/docs/FILE_MANIFEST_v92.json'));
   const listed = new Map(manifest.files.map(entry => [entry.path, entry]));
   const actual = [];
   const walk = dir => {
     for (const item of fs.readdirSync(path.join(root, dir), {withFileTypes:true})) {
       const rel = path.posix.join(dir, item.name);
       if (item.isDirectory()) walk(rel);
-      else if (rel !== 'data/docs/FILE_MANIFEST_v90.json') actual.push(rel);
+      else if (rel !== 'data/docs/FILE_MANIFEST_v92.json') actual.push(rel);
     }
   };
   walk('.');

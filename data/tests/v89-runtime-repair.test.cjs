@@ -50,25 +50,30 @@ test('v89 video processing is FPS-throttled and requests output frames only when
   assert.match(camera, /outputTrack\.requestFrame\(\)/);
 });
 
-test('v89 GPU renderer uses WebGPU and WebGL2 presentation with Canvas 2D fallback and a visible settings panel', () => {
-  const gpu = read('data/js/gpu-renderer-v89.js');
+test('v91 configurable presentation renderer provides WebGPU, WebGL2 and Canvas 2D fallback', () => {
+  const engine = read('data/js/render-engine-v91.js');
+  const index = read('index.html');
   const editor = read('editor.html');
   const css = read('data/css/studio.bundle.css');
   const sw = read('sw.js');
-  assert.match(gpu, /navigator\.gpu\?\.requestAdapter/);
-  assert.match(gpu, /getContext\('webgpu'/);
-  assert.match(gpu, /getContext\('webgl2'/);
-  assert.match(gpu, /restoreCanvas2D/);
-  assert.match(gpu, /copyExternalImageToTexture/);
-  assert.match(gpu, /function mountPanel\(/);
-  assert.match(gpu, /pf89GpuMode/);
-  assert.match(editor, /gpu-renderer-v89\.js/);
-  assert.match(css, /\.pf89-gpu-panel\{/);
-  assert.match(sw, /\.\/data\/js\/gpu-renderer-v89\.js/);
+  for (const source of [index, editor]) {
+    assert.match(source, /id=\"settingRenderEngine\"/);
+    assert.match(source, /id=\"settingRenderFps\"/);
+    assert.match(source, /id=\"settingRenderPowerPreference\"/);
+    assert.match(source, /render-engine-v91\.js/);
+  }
+  assert.match(engine, /navigator\.gpu\?\.requestAdapter/);
+  assert.match(engine, /getContext\('webgpu'/);
+  assert.match(engine, /getContext\('webgl2'/);
+  assert.match(engine, /restoreCanvas2D/);
+  assert.match(engine, /copyExternalImageToTexture/);
+  assert.match(engine, /markDirty/);
+  assert.match(css, /\.pf-render-settings/);
+  assert.match(sw, /\.\/data\/js\/render-engine-v91\.js/);
 });
 
 test('v89 metadata and data folder size are internally consistent', () => {
-  assert.match(read('manifest.webmanifest'), /PIXEL FORGE STUDIO v90\.0/);
-  assert.match(read('data/js/studio-editor.bundle.js'), /PF_APP_RELEASE='90\.0\.0'/);
+  assert.match(read('manifest.webmanifest'), /PIXEL FORGE STUDIO v92\.0/);
+  assert.match(read('data/js/studio-editor.bundle.js'), /PF_APP_RELEASE='92\.0\.0'/);
   assert.ok(countFiles('data') <= 90, `data folder has ${countFiles('data')} files`);
 });

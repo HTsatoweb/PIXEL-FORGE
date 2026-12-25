@@ -68,11 +68,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PIXEL FORGE">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="PIXEL FORGE STUDIO v90.0 - per-mode paint palettes and pigment mixer">
+<meta name="description" content="PIXEL FORGE STUDIO v92.0 - full workspace mode, consistent theme propagation and camera settings search">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="./data/assets/images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="./data/assets/images/apple-touch-icon.png">
-<title>PIXEL FORGE STUDIO · Editor v90.0</title>
+<title>PIXEL FORGE STUDIO · Editor v92.0</title>
 <style id="pf-startup-progress-critical">
 #pfStartupProgress{position:fixed;z-index:2147483000;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100vw - 24px));padding:11px 13px 10px;border:1px solid rgba(133,171,213,.32);border-radius:13px;background:rgba(13,21,32,.94);color:#eaf2ff;box-shadow:0 12px 38px rgba(0,0,0,.32);font:500 12px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;backdrop-filter:blur(14px);pointer-events:none;opacity:1;visibility:visible;transition:opacity .35s ease,transform .35s ease}
 #pfStartupProgress[hidden]{display:none!important}#pfStartupProgress.is-done{opacity:0;transform:translate(-50%,10px)}
@@ -250,6 +250,18 @@ window.PF_EDITOR_STANDALONE=true;
   <div class="pf-setting-row"><span><b>スマホのタッチボタン</b><small>指で押しやすいボタンサイズ</small></span><select id="settingTouchTargets"><option value="normal">標準</option><option value="large">大きめ</option></select></div>
   <label class="pf-setting-check"><input id="settingConfirmDelete" type="checkbox" checked><span><b>作品削除前に確認する</b><small>誤操作による削除を防止します</small></span></label>
   <label class="pf-setting-check"><input id="settingReducedMotion" type="checkbox"><span><b>アニメーションを減らす</b><small>画面効果を抑えて操作を落ち着かせます</small></span></label>
+
+  <section class="pf-render-settings" aria-label="描画エンジンとシステム動作">
+    <div class="pf-render-settings-heading"><div><b>描画エンジン・システム動作</b><small>表示方式とGPU負荷を調整します。作品データ・ブラシ計算・レイヤー構造は従来互換のまま維持します。</small></div><span>RENDER CORE</span></div>
+    <div class="pf-render-settings-grid">
+      <label><span>描画エンジン</span><select id="settingRenderEngine"><option value="auto">自動（WebGPU → WebGL2 → Canvas 2D）</option><option value="webgpu">WebGPUを優先</option><option value="webgl2">WebGL2を使用</option><option value="canvas2d">Canvas 2D（互換性優先）</option></select></label>
+      <label><span>表示フレーム上限</span><select id="settingRenderFps"><option value="30">30 FPS（低負荷）</option><option value="45">45 FPS（標準）</option><option value="60">60 FPS（滑らか）</option></select></label>
+      <label><span>GPU電力設定</span><select id="settingRenderPowerPreference"><option value="high-performance">高性能優先</option><option value="low-power">省電力優先</option></select></label>
+      <label><span>GPU表示メモリ上限</span><select id="settingRenderMaxGpuMB"><option value="64">64 MB（最小）</option><option value="96">96 MB</option><option value="128">128 MB（標準）</option><option value="192">192 MB（大きい表示向け）</option></select></label>
+    </div>
+    <div class="pf-render-status-row"><small id="pfRenderEngineStatus" role="status" aria-live="polite">描画エンジンを確認しています…</small><button type="button" id="pfRenderEngineRecheck">エンジンを再検出</button></div>
+    <p>GPU表示に失敗した場合は自動的にCanvas 2Dへ戻ります。ここでのGPU設定は完成画面の表示合成用で、ブラシ・履歴・保存形式をGPU専用化しません。</p>
+  </section>
   <section class="pf62-catalog-open" aria-label="520件のクイック機能プリセット"><span><b>520件のクイック機能カタログ</b><br>画材レシピ250・配色120・キャンバス100・ワークスペース50。検索して1クリックで適用できます。</span><button type="button" id="pf62CatalogOpen">カタログを開く ↗</button></section>
   <section class="pf63-feature-open" aria-label="全機能検索と接続診断"><div><b>全機能検索・接続診断</b><small>既存のツール・設定・ボタンを検索して直接開きます。動作に関するエラーも確認できます。</small></div><button type="button" id="pf63FeatureFinderSettings">機能を検索</button></section>
   <section class="pf-ui-layout-settings" aria-label="エディタUIの配置カスタマイズ">
@@ -317,9 +329,9 @@ window.PF_EDITOR_STANDALONE=true;
   <section class="update-notice" id="updateNotice" aria-label="アップデート情報" aria-live="polite">
     <div class="update-notice-mark" aria-hidden="true">✦</div>
     <div class="update-notice-content">
-      <div class="update-notice-title"><strong>PIXEL FORGE STUDIO v90.0 · MEDIA SAVE LINKS · FULL-SCREEN INFINITE WORKSPACE</strong><span>NEW</span></div>
+      <div class="update-notice-title"><strong>PIXEL FORGE STUDIO v92.0 · FULL WORKSPACE REPAIR · CONSISTENT THEMES</strong><span>NEW</span></div>
       <p>モードごとに必要なパネルだけを表示し、設定検索・全パネル復帰・低遅延プレビュー切替を追加。既存の作品・写真保存形式は維持。</p>
-      <a href="./data/docs/PROJECT_DOCUMENTATION_v90.md" target="_blank" rel="noopener noreferrer">統合変更履歴を見る ↗</a>
+      <a href="./data/docs/PROJECT_DOCUMENTATION_v92.md" target="_blank" rel="noopener noreferrer">統合変更履歴を見る ↗</a>
     </div>
     <button type="button" class="update-notice-close" id="updateNoticeClose" aria-label="アップデート情報を閉じる" title="閉じる">×</button>
   </section>
@@ -768,6 +780,6 @@ window.PF_EDITOR_STANDALONE=true;
 
 
 <script src="./data/js/studio-editor.bundle.js" defer data-pf-boot-module data-pf-required></script>
-<script src="./data/js/gpu-renderer-v89.js" defer data-pf-required></script>
+<script src="./data/js/render-engine-v91.js" defer data-pf-required></script>
 </body>
 </html>

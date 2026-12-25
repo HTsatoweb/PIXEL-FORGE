@@ -39,7 +39,7 @@ test('v84 editor entry points include the UI reform and copyright page',()=>{
 
 test('v84 renderer scheduling uses RAF without timer double scheduling',()=>{
  const app=read('data/js/app.js');
- assert.match(app,/PF_APP_RELEASE='90\.0\.0'/);
+ assert.match(app,/PF_APP_RELEASE='92\.0\.0'/);
  assert.match(app,/let renderLastAt=0,renderRafId=0,renderNextAt=0,renderTargetLast=0/);
  assert.match(app,/renderRafId=requestAnimationFrame\(tick\)/);
  assert.match(app,/renderNextAt\+=interval/);
@@ -51,7 +51,7 @@ test('v84 keeps prior data stores and modes unchanged',()=>{
  const app=read('data/js/app.js');
  const palette=read('data/js/mode-palette-v83.js');
  const media=read('data/js/camera-media-store-v76.js');
- assert.match(app,/PF_APP_RELEASE='90\.0\.0'/);
+ assert.match(app,/PF_APP_RELEASE='92\.0\.0'/);
  assert.match(palette,/STORAGE_PREFIX\s*=\s*'pf-mode-palette-v83:'/);
  assert.match(media,/IndexedDB|indexedDB/i);
  assert.ok(fs.existsSync(path.join(root,'data/js/home-camera-recent-v81.js')));

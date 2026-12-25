@@ -32,7 +32,7 @@ test('creation mode cards navigate directly and route mode is restored before ne
 });
 
 test('service worker has new shared assets and unique cache version',()=>{
-  const sw=read('sw.js');assert.ok(sw.includes("pixel-forge-v90.0.0"));assert.ok(sw.includes('./data/css/global-settings-v72.css'));assert.ok(sw.includes('./data/js/global-settings-v72.js'));
+  const sw=read('sw.js');assert.ok(sw.includes("pixel-forge-v92.0.0"));assert.ok(sw.includes('./data/css/global-settings-v72.css'));assert.ok(sw.includes('./data/js/global-settings-v72.js'));
   assert.ok(fs.existsSync(path.join(root,'data/css/global-settings-v72.css')));assert.ok(fs.existsSync(path.join(root,'data/js/global-settings-v72.js')));
 });
 

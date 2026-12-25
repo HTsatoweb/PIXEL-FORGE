@@ -1514,3 +1514,33 @@ html[data-pf-global-page="camera"] body.pf-v74-camera-shell #pfCameraSettingsQui
   min-width:92px!important; min-height:34px!important; display:inline-flex!important; align-items:center!important;
   justify-content:center!important; white-space:nowrap!important; flex:0 0 auto!important;
 }
+
+
+/* PIXEL FORGE STUDIO v92 — camera theme coverage + settings navigation. */
+html[data-pf-global-page="camera"] body{background:radial-gradient(1000px 420px at 50% -220px,color-mix(in srgb,var(--accent) 12%,var(--bg)),transparent 68%),var(--bg);color:var(--text)}
+html[data-pf-global-page="camera"] body :is(.topbar,.viewcard,.panel,.workflow-panel,.studio-box,.workflow-box,.control-studio){border-color:var(--line);color:var(--text)}
+html[data-pf-global-page="camera"] body .topbar{background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 8px 25px color-mix(in srgb,var(--bg) 24%,transparent)}
+html[data-pf-global-page="camera"] body :is(.viewcard,.panel,.workflow-panel,.studio-box){background:linear-gradient(155deg,color-mix(in srgb,var(--panel2) 32%,var(--panel)),var(--panel));}
+html[data-pf-global-page="camera"] body :is(.viewhead,.galleryhead,.paneltitle,.workflow-box h4,.control-studio .paneltitle){border-color:var(--line);color:var(--text)}
+html[data-pf-global-page="camera"] body :is(.panelbody,.workflow-box,.feature-group,.control-intro,.workflow-console,.workflow-metric,.workflow-readout,.statusline,.pill,.badge){color:var(--text)}
+html[data-pf-global-page="camera"] body :is(.field label,.label,.checkrow,.feature-item,.footer-note,.metriclabel,.muted){color:var(--muted)}
+html[data-pf-global-page="camera"] body :is(.field select,.field input[type=number],.field input[type=text],.field input[type=url],.field textarea,.feature-tools input,.workflow-signal,.pf-v92-settings-search){background:var(--panel2);border-color:var(--line);color:var(--text)}
+html[data-pf-global-page="camera"] body :is(button,.file-button){border-color:var(--line);background:var(--panel2);color:var(--text)}
+html[data-pf-global-page="camera"] body button:hover{border-color:var(--accent2);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
+html[data-pf-global-page="camera"] body :is(.primary,.pf-v69-tune-launcher button[data-pf-v70-action]){background:var(--accent);border-color:var(--accent);color:var(--bg)}
+html[data-pf-global-page="camera"] body :is(.subtabs button.active,.modechips button.active){background:color-mix(in srgb,var(--accent) 15%,var(--panel2));border-color:var(--accent);color:var(--accent)}
+html[data-pf-global-page="camera"] body :is(.feature-group,.workflow-box,.workflow-console,.workflow-signal,.shortcut-card,.shortcut-row){background:color-mix(in srgb,var(--panel2) 74%,var(--bg));border-color:var(--line);color:var(--text)}
+html[data-pf-global-page="camera"] body :is(.pf-v69-drawer-sheet,.pf-v69-drawer-head){background:var(--panel);border-color:var(--line);color:var(--text)}
+html[data-pf-global-page="camera"] body .pf-v69-drawer-head{gap:12px;flex-wrap:wrap}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search-wrap{position:relative;flex:1 1 100%;min-width:0;order:3}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search{width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;outline:none;font-size:12px}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search:focus{border-color:var(--accent2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search-results{position:absolute;z-index:200;top:calc(100% + 5px);left:0;right:0;max-height:min(44vh,340px);overflow:auto;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 14px 38px color-mix(in srgb,var(--bg) 48%,transparent)}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search-results[hidden]{display:none!important}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search-results button{display:flex;width:100%;justify-content:flex-start;align-items:center;min-height:40px;padding:8px 10px;border:0;border-radius:8px;text-align:left;background:transparent;color:var(--text);font-size:11px}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search-results button:hover{background:color-mix(in srgb,var(--accent) 13%,var(--panel2))}
+html[data-pf-global-page="camera"] body .pf-v92-settings-search-empty{padding:12px;color:var(--muted);font-size:11px}
+html[data-pf-global-page="camera"] body #pfCameraSettingsQuick{border-color:color-mix(in srgb,var(--accent) 54%,var(--line));background:color-mix(in srgb,var(--accent) 12%,var(--panel2));color:var(--accent);font-weight:800}
+html[data-pf-global-page="camera"] body #pfCameraSettingsQuick:hover{background:color-mix(in srgb,var(--accent) 20%,var(--panel2))}
+html[data-pf-global-page="camera"] body .stage,html[data-pf-global-page="camera"] body .histogram,html[data-pf-global-page="camera"] body .media-card img,html[data-pf-global-page="camera"] body .media-card video{background:#05090f}
+@media(max-width:560px){html[data-pf-global-page="camera"] body .pf-v69-drawer-head{align-items:flex-start}.pf-v92-settings-search-wrap{width:100%;flex-basis:100%}}

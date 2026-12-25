@@ -56,10 +56,10 @@ function boot(){
   return{window,document,body,htmlEl,meta,elements,storage};
 }
 
-test('v64 exposes twenty themes and exactly ten selectable UI modes',()=>{
+test('v64 exposes twenty themes and eleven selectable UI modes',()=>{
   const env=boot();const api=env.window.PF_STUDIO_V64;
-  assert.ok(api);assert.equal(api.themes.length,20);assert.equal(api.modes.length,10);
-  assert.deepEqual(Array.from(api.modes,m=>m.id),['standard','compact','minimal','canvas','illustration','painting','photo','animation','typography','touch']);
+  assert.ok(api);assert.equal(api.themes.length,20);assert.equal(api.modes.length,11);
+  assert.deepEqual(Array.from(api.modes,m=>m.id),['standard','compact','minimal','canvas','illustration','painting','photo','animation','full','typography','touch']);
 });
 
 test('theme application updates root, body theme class and browser theme color',()=>{
@@ -84,11 +84,11 @@ test('UI mode changes persist and update layout variables without hiding any too
   assert.equal(env.htmlEl.style['--pf64-control-height'],'44px');
 });
 
-test('mode picker creates ten working cards and closes after a selection',()=>{
+test('mode picker creates eleven working cards and closes after a selection',()=>{
   const env=boot();const api=env.window.PF_STUDIO_V64;
   api.openModes();
   const grid=env.elements.pf64ModeGrid;
-  assert.ok(grid);assert.equal(grid.children.length,10);
+  assert.ok(grid);assert.equal(grid.children.length,11);
   const card=grid.children.find(item=>item.dataset.pf64Mode==='painting');
   assert.ok(card);card.click();
   assert.equal(env.body.dataset.pf64UiMode,'painting');
@@ -102,11 +102,11 @@ test('v64 stylesheet themes dialogs, home screens and menus while preserving pal
   assert.match(css,/\.pf63-theme-swatch\{background:var\(--pf63-swatch\)!important\}/);
 });
 
-test('ten UI modes have responsive variants and retain all panel content',()=>{
+test('eleven UI modes have responsive variants and retain all panel content',()=>{
   assert.match(css,/@media\(min-width:1024px\)/);assert.match(css,/@media\(max-width:760px\)/);
   assert.match(css,/body\[data-pf64-ui-mode="touch"\]/);
   assert.doesNotMatch(css,/body\[data-pf64-ui-mode=[^\]]+\][^\n]*display:\s*none/);
-  assert.match(js,/用途に合わせて10種類/);
+  assert.match(js,/用途に合わせて11種類/);
 });
 
 test('feature finder indexes top, context, left, mobile and home controls',()=>{
@@ -118,10 +118,10 @@ test('feature finder indexes top, context, left, mobile and home controls',()=>{
 test('v64 base runtime and v65 panel repair are loaded once, service worker and PWA metadata are versioned',()=>{
   assert.equal((html.match(/<link[^>]+href="[^"]*studio\.bundle\.css"/g)||[]).length,1);
   assert.equal([...html.matchAll(/<script\b[^>]*src="[^"]*studio-home\.bundle\.js"/g)].length,1);
-  assert.match(html,/total=1/);assert.match(html,/Web Studio Edition v90\.0/);
-  assert.match(sw,/pixel-forge-v90.0.0/);assert.match(sw,/\.\/data\/css\/studio\.bundle\.css/);assert.match(sw,/\.\/data\/js\/studio-home\.bundle\.js/);
-  assert.equal(manifest.name,'PIXEL FORGE STUDIO v90.0');
-  assert.match(fs.readFileSync(path.join(root,'data/js/app.js'),'utf8'),/PF_APP_RELEASE='90\.0\.0'/);
+  assert.match(html,/total=1/);assert.match(html,/Web Studio Edition v92\.0/);
+  assert.match(sw,/pixel-forge-v92.0.0/);assert.match(sw,/\.\/data\/css\/studio\.bundle\.css/);assert.match(sw,/\.\/data\/js\/studio-home\.bundle\.js/);
+  assert.equal(manifest.name,'PIXEL FORGE STUDIO v92.0');
+  assert.match(fs.readFileSync(path.join(root,'data/js/app.js'),'utf8'),/PF_APP_RELEASE='92\.0\.0'/);
 });
 
 test('service worker precache list contains only resources that exist',()=>{

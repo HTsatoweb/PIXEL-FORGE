@@ -143,7 +143,7 @@ test('shared audit includes the v68 feature/API checks and HELP documents the ch
 
 test('service worker precaches the v68 assets and the full v68 documentation set', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE_NAME = 'pixel-forge-v90.0.0'/);
+  assert.match(sw, /const CACHE_NAME = 'pixel-forge-v92.0.0'/);
   for (const file of ['./data/css/modern-workflow-v68.css','./data/js/modern-workflow-v72.js','./data/css/precision-camera-ui-v72.css','./data/js/interop-precision-v72.js','./data/docs/CHANGELOG_v78_JA.md','./data/docs/IMPLEMENTATION_SCOPE_v78_JA.md','./data/docs/TEST_RESULTS_v78_JA.md']) {
     assert.ok(sw.includes(file), `${file} missing from service worker`);
     assert.ok(fs.existsSync(path.join(root, file.slice(2))), `${file} does not exist`);

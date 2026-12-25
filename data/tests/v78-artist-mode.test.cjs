@@ -101,7 +101,7 @@ test('artist color/paint preferences persist locally and project state includes 
 
 test('v78 stylesheet and app assets are linked and available offline', () => {
   const sw = read('sw.js');
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
   assert.match(sw, /\.\/data\/css\/artist-paint-v78\.css/);
   for (const html of ['index.html','editor.html']) assert.match(read(html), /data\/css\/artist-paint-v78\.css/);
   assert.ok(fs.existsSync(path.join(root,'data/css/artist-paint-v78.css')));

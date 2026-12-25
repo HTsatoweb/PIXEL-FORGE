@@ -54,9 +54,9 @@ test('v86 responsive stylesheet and offline cache are included in all main entry
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   for (const file of ['index.html', 'editor.html']) assert.match(read(file), /studio\.bundle\.css/);
   assert.match(read('data/camera/index.html'), /camera\.bundle\.css/);
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
   assert.match(sw, /\.\/data\/css\/camera\.bundle\.css/);
-  assert.match(read('data/js/app.js'), /PF_APP_RELEASE='90\.0\.0'/);
+  assert.match(read('data/js/app.js'), /PF_APP_RELEASE='92\.0\.0'/);
 });
 
 test('v86 does not contain a filter bypass and keeps the existing database version unchanged', () => {

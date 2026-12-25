@@ -72,9 +72,9 @@ test('v90 camera and home ZIP fallback wording does not falsely claim a download
 
 test('v90 release and service-worker cache are versioned and data remains below 90 files', () => {
   const sw = read('sw.js');
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
-  assert.match(read('data/js/studio-home.bundle.js'), /PF_APP_RELEASE='90\.0\.0'/);
-  assert.match(read('data/js/studio-editor.bundle.js'), /PF_APP_RELEASE='90\.0\.0'/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
+  assert.match(read('data/js/studio-home.bundle.js'), /PF_APP_RELEASE='92\.0\.0'/);
+  assert.match(read('data/js/studio-editor.bundle.js'), /PF_APP_RELEASE='92\.0\.0'/);
   const walk = dir => fs.readdirSync(dir,{withFileTypes:true}).reduce((n,x)=>n+(x.isDirectory()?walk(path.join(dir,x.name)):1),0);
   assert.ok(walk(path.join(root,'data')) <= 90);
 });

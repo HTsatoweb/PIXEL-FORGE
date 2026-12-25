@@ -45,7 +45,7 @@ test('v87 responsive stylesheet is loaded and precached by the updated release',
   const sw = read('sw.js');
   const css = read('data/css/experience-v87.css');
   for (const file of ['index.html','editor.html','data/camera/index.html']) assert.match(read(file), /experience-v87\.css/);
-  assert.match(sw, /pixel-forge-v90\.0\.0/);
+  assert.match(sw, /pixel-forge-v92\.0\.0/);
   assert.match(sw, /\.\/data\/css\/experience-v87\.css/);
   assert.match(css, /@media\(max-width:520px\)/);
 });

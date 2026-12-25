@@ -55,18 +55,18 @@ test('v82 keeps the Infinite World viewport fit rules without changing project s
   const app = read('data/js/app.js');
   assert.match(editor, /experience-v82\.css/);
   assert.match(fit, /fitViewToScreen/);
-  assert.match(app, /PF_APP_RELEASE='90\.0\.0'/);
+  assert.match(app, /PF_APP_RELEASE='92\.0\.0'/);
   assert.match(app, /PF_EDITOR_PREFS_FORMAT/);
   assert.match(app, /PIXEL_FORGE_ARCHIVE/);
 });
 
 test('v82 release metadata and offline shell include the new style and docs', () => {
   const sw = read('sw.js');
-  assert.match(sw, /CACHE_NAME = 'pixel-forge-v90\.0\.0'/);
+  assert.match(sw, /CACHE_NAME = 'pixel-forge-v92\.0\.0'/);
   assert.match(sw, /\.\/data\/css\/studio\.bundle\.css/);
   for (const file of ['data/docs/PROJECT_DOCUMENTATION_v88.md','data/docs/README_JA.md']) {
     assert.ok(fs.existsSync(path.join(root, file)), file);
     assert.ok(sw.includes('./' + file), file + ' cached as optional documentation');
   }
-  assert.match(read('manifest.webmanifest'), /PIXEL FORGE STUDIO v90\.0/);
+  assert.match(read('manifest.webmanifest'), /PIXEL FORGE STUDIO v92\.0/);
 });
